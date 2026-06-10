@@ -1,0 +1,249 @@
+<project name="jdcm" default="publish" basedir="." >
+
+	<!-- Define the classpath -->	
+    <path id="classpath">
+        <fileset dir="lib">
+            <include name="**/*.jar"/>
+        </fileset>
+		<fileset dir="build">
+			<include name="**/*.jar"/>
+        </fileset>
+    </path>
+	<!-- compil core library -->
+	<target name="compil" depends="replace-expiration">
+		<mkdir dir="build/core"/>
+		<javac srcdir="src/jdcm" destdir="build/core" classpathref="classpath" includeantruntime="false" release="17" />
+		<copy file="res/dictionary.properties" tofile="build/core/jdcm/dictionary.properties"/>
+		<copy file="res/associate.properties" tofile="build/core/jdcm/associate.properties"/>
+		<jar jarfile="build/jdcm.jar" basedir="build/core"/>
+	</target>
+
+	<!-- ofuscator -->
+	<target name="yguard" depends="compil">
+		<taskdef name="yguard"
+		classname="com.yworks.yguard.YGuardTask"
+		classpath="./res/yguard.jar"/>
+		<yguard>
+			<inoutpair in="build/jdcm.jar" out="jdcm.jar"/>
+			
+			<rename
+				logfile="shrinklog.xml">
+				<keep>
+					<class classes="protected"
+					methods="protected"
+					fields="protected"/>
+				</keep>
+			</rename>
+		</yguard>  
+	</target>
+
+	<!-- Copy jars and build local ants-->
+	<target name="compilapp" depends="yguard">
+		<copy file="build/jdcm.jar" todir="."/>
+
+		<!-- DATA -->
+		<ant dir="src/appdata/dcm2xml/" antfile="build.xml" target="dist" />
+		<ant dir="src/appdata/dcmconv/" antfile="build.xml" target="dist"/>
+		<ant dir="src/appdata/dcmgpdir/" antfile="build.xml" target="dist"/>
+		<ant dir="src/appdata/xml2dcm/" antfile="build.xml" target="dist"/>
+
+		<!-- IMG -->
+		<ant dir="src/appimg/imageio/" antfile="build.xml" target="dist"/>	
+		<ant dir="src/appimg/dcm2img/" antfile="build.xml" target="dist"/>	
+		<ant dir="src/appimg/img2dcm/" antfile="build.xml" target="dist"/>	
+		
+		<!-- NET -->
+		<ant dir="src/appnet/bridge/" antfile="build.xml" target="dist"/>	
+		<ant dir="src/appnet/findscu/" antfile="build.xml" target="dist"/>	
+		<ant dir="src/appnet/getscu/" antfile="build.xml" target="dist"/>	
+		<ant dir="src/appnet/imgServer/" antfile="build.xml" target="dist"/>
+		<ant dir="src/appnet/movescu/" antfile="build.xml" target="dist"/>	
+		<ant dir="src/appnet/storescp/" antfile="build.xml" target="dist"/>	
+		<ant dir="src/appnet/storescu/" antfile="build.xml" target="dist"/>
+		<ant dir="src/appnet/dcmwlm/" antfile="build.xml" target="dist"/>
+		<ant dir="src/appnet/printscu/" antfile="build.xml" target="dist"/>
+		
+		<!-- SECURITY -->
+		<ant dir="src/appsecurity/storescp/" antfile="build.xml" target="dist"/>	
+		<ant dir="src/appsecurity/storescu/" antfile="build.xml" target="dist"/>
+	</target>
+
+
+	<!-- Generate Java Doc-->
+	<target name="doc">
+		
+		<mkdir dir="build/doc/api"/>
+		<javadoc packagenames="jdcm.*" sourcepath="src" destdir="build/doc/api" author="true" version="true" use="true" windowtitle="JDCM API" Overview="res/overview.html" access="protected">
+			<classpath>
+            	<pathelement path="lib/dropbox-core-sdk-7.0.0.jar"/>
+        	</classpath>
+    <packageset dir="src/jdcm">
+        <include name="**/*.java"/>
+    </packageset>
+		</javadoc>
+		<!-- <mkdir dir="build/doc/images"/> -->
+		<!-- <mkdir dir="build/doc/releases"/> -->
+		<!-- <copy todir="build/doc/images">
+            <fileset dir="res/images"/>
+        </copy>	 -->
+		<copy file="res/UserGuide.pdf" tofile="build/doc/UserGuide.pdf"/>
+		<copy file="res/UtilityPrograms.txt" tofile="build/doc/UtilityPrograms.txt"/>
+
+		<!-- <copy todir="build/doc/releases">
+			<fileset dir="res/releases"/>
+		</copy>
+		
+		<copy todir="build/doc/images">
+			<fileset dir="res/images"/>
+		</copy> -->
+	</target>
+
+
+	<!-- Generate public package -->
+	<target name="srcpackage" depends="compilapp, doc">
+
+		<!-- DATA -->
+		<copy todir="build/tmp/jdcm170/appdata/dcm2xml">
+			<fileset dir="src/appdata/dcm2xml/dist"/>
+		</copy>
+
+		<copy todir="build/tmp/jdcm170/appdata/xml2dcm">
+			<fileset dir="src/appdata/xml2dcm/dist"/>
+		</copy>
+
+		<copy todir="build/tmp/jdcm170/appdata/dcmconv">
+			<fileset dir="src/appdata/dcmconv/dist"/>
+		</copy>
+
+		<copy todir="build/tmp/jdcm170/appdata/dcmgpdir">
+			<fileset dir="src/appdata/dcmgpdir/dist"/>
+		</copy>
+
+		<!-- IMG -->
+		<copy todir="build/tmp/jdcm170/appimg/dcm2img">
+			<fileset dir="src/appimg/dcm2img/dist"/>
+		</copy>
+
+		<copy todir="build/tmp/jdcm170/appimg/img2dcm">
+			<fileset dir="src/appimg/img2dcm/dist"/>
+		</copy>
+
+		<copy todir="build/tmp/jdcm170/appimg/imageio">
+			<fileset dir="src/appimg/imageio/dist"/>
+		</copy>
+		
+		<!-- NET -->
+		<copy todir="build/tmp/jdcm170/appnet/storescp">
+			<fileset dir="src/appnet/storescp/dist"/>
+		</copy>
+		
+		<copy todir="build/tmp/jdcm170/appnet/storescu">
+			<fileset dir="src/appnet/storescu/dist"/>
+		</copy>
+		
+		<copy todir="build/tmp/jdcm170/appnet/findscu">
+			<fileset dir="src/appnet/findscu/dist"/>
+		</copy>
+
+		<copy todir="build/tmp/jdcm170/appnet/getscu">
+			<fileset dir="src/appnet/getscu/dist"/>
+		</copy>
+		
+		<copy todir="build/tmp/jdcm170/appnet/movescu">
+			<fileset dir="src/appnet/movescu/dist"/>
+		</copy>
+		
+		<copy todir="build/tmp/jdcm170/appnet/dcmproxy">
+			<fileset dir="src/appnet/bridge/dist"/>
+		</copy>
+
+		<copy todir="build/tmp/jdcm170/appnet/imgServer">
+			<fileset dir="src/appnet/imgServer/dist"/>
+		</copy>
+		
+		
+		<copy todir="build/tmp/jdcm170/appnet/dcmwlm">
+			<fileset dir="src/appnet/dcmwlm/dist"/>
+		</copy>
+		
+		<copy todir="build/tmp/jdcm170/appnet/printscu">
+			<fileset dir="src/appnet/printscu/dist"/>
+		</copy>	
+		
+		<!-- SECURITY -->
+		<copy todir="build/tmp/jdcm170/appsecurity/storescp">
+			<fileset dir="src/appsecurity/storescp/dist"/>
+		</copy>
+		
+		<copy todir="build/tmp/jdcm170/appsecurity/storescu">
+			<fileset dir="src/appsecurity/storescu/dist"/>
+		</copy>
+			
+		<!-- docs api -->
+		<copy todir="build/tmp/jdcm170/doc/api">
+			<fileset dir="build/doc/api"/>		
+		</copy>
+
+		<copy file="jdcm.jar" tofile="build/tmp/jdcm170/jdcm.jar" />	
+		<zip destfile="build/jdcm170.zip" basedir="build/tmp/jdcm170"/>
+		
+	</target>
+
+	<target name="publish">
+		<antcall target="generate-expiration"/>
+        <antcall target="compilapp"/>
+        <antcall target="doc"/>
+		<antcall target="srcpackage"/>		
+    </target>
+
+	<!-- Target que limpia los recursos generados -->
+    <target name="clean">
+        <echo message="Limpiando los recursos generados..."/>
+        <delete file="jdcm.jar"/>
+		<delete dir="build"/>
+		<delete file="shrinklog.xml"/>
+        <echo message="Recursos generados limpiados exitosamente."/>
+    </target>
+
+	<!-- Ejecuta la clase GenerateExpirationDate para generar el valor -->
+	<target name="generate-expiration">
+		<java classname="App" classpath="classes">
+			<classpath>
+				<pathelement location="lib/jdcm-trial-evaluation.jar"/>
+			</classpath>
+		</java>
+	</target>
+
+	<!-- Modifica directamente el archivo Dictionary.java -->
+    <target name="replace-expiration" depends="generate-expiration">
+        <!-- Carga el archivo expiration.properties como variables de reemplazo -->
+        <property file="expiration.properties" />
+
+        <!-- Reemplaza el valor en Dictionary.java -->
+        <replace file="src/jdcm/Dictionary.java" token="@expirationDate@" value="${expirationDate}" />
+    </target>
+
+	<!-- Después de compilar, vuelve a poner el token @expirationDate@ en src/Dictionary.java -->
+    <target name="restore-token" depends="compil">
+        <!-- Restaura el valor del token en src/Dictionary.java -->
+        <replace file="src/jdcm/Dictionary.java" token="${expirationDate}" value="@expirationDate@" />
+    </target>
+
+	<!-- Ejecuta la clase DropboxUpload para subir el archivo .zip -->
+	<target name="upload-file">
+		<java classname="DropboxUpload" fork="true" classpathref="classpath">
+			<classpath>
+				<pathelement location="lib/jdcm-util-dpx.jar"/>
+			</classpath>
+		</java>
+	</target>
+
+	<!-- Ejecuta la clase DropboxGetLink para obtener el link -->
+	<target name="get-shared-link">
+		<java classname="DropboxGetLink" fork="true" classpathref="classpath">
+			<classpath>
+				<pathelement location="lib/jdcm-util-dpx.jar"/>
+			</classpath>
+		</java>
+	</target>
+</project>

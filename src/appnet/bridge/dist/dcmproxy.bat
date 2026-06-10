@@ -1,0 +1,1 @@
+java -cp ../../jdcm.jar;dcmproxy.jar;. DCMProxy 

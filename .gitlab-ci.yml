@@ -1,0 +1,25 @@
+image: openjdk:21-jdk-slim
+
+stages:
+  - build
+  - run
+  - clean
+
+build_job:
+  stage: build
+  script:
+    - apt-get update && apt-get install -y ant
+    - /usr/bin/ant publish
+    - /usr/bin/ant restore-token
+    - /usr/bin/ant upload-file
+  only:
+    - main
+
+clean_job:
+  stage: clean
+  script:
+    - apt-get update && apt-get install -y ant
+    - /usr/bin/ant clean
+  needs: [build_job]
+  only:
+    - main

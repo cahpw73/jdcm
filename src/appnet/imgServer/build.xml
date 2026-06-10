@@ -1,0 +1,22 @@
+<project name="imgServer" default="dist">
+
+	<target name="init">
+		<mkdir dir="dist"/>	
+		<mkdir dir="dist/STORAGE"/>
+		<mkdir dir="build"/>
+	</target>
+
+	<!-- Compil -->
+	<target name="compil" depends="init">
+		<ant dir="../../appdata/dcmgpdir/" antfile="build.xml" target="compil"/>
+		<javac srcdir="src" destdir="build" classpath="../../../jdcm.jar;../../appdata/dcmgpdir/build/" includeantruntime="false"/>
+		<copy file="../../appdata/dcmgpdir/build/DicomRecord.class" tofile="build/DicomRecord.class"/>
+		<copy file="../../appdata/dcmgpdir/build/DicomDir.class" tofile="build/DicomDir.class"/>
+	</target>
+
+	<!-- Dist -->
+	<target name="dist" depends="compil">
+		<jar jarfile="dist/imgServer.jar" basedir="build"/>
+	</target>
+</project>
+

@@ -1,0 +1,1 @@
+java -cp storescp.jar;../../jdcm.jar SSLStoreSCP +tls serverKeyStore changeit +cf serverTrustStore -rc %1 %2 %3 %4 %5 %6 %7

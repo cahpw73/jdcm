@@ -1,0 +1,24 @@
+# Preserve the class name 'MyClass' and all public methods and 
+# fields declared in it:
+.class jdcm/A_Abort 		public
+.class jdcm/A_Associate		public
+.class jdcm/A_Release		public
+.class jdcm/C_Echo			public
+.class jdcm/C_Find			public
+.class jdcm/C_Move			public
+.class jdcm/C_Store			public
+.class jdcm/C_Get			public
+.class jdcm/DCMServer		protected
+.class jdcm/DicomElement	public
+.class jdcm/DicomFile		protected
+.class jdcm/DicomGroup		public
+.class jdcm/DicomSequence	public
+.class jdcm/DicomSet		public
+.class jdcm/DimseService	public
+.class jdcm/N_Action		public
+.class jdcm/N_Create		public
+.class jdcm/N_Delete		public
+.class jdcm/N_Event_Report	public
+.class jdcm/N_Get			public
+.class jdcm/N_Set			public
+.class jdcm/StaticProperties	public

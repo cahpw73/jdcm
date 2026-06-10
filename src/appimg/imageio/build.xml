@@ -1,0 +1,19 @@
+<project name="imageio" default="dist" basedir=".">
+
+<!-- init -->
+<target name="init" >
+	<mkdir dir="dist"/>
+	<mkdir dir="build"/>
+</target>
+
+<!-- compil -->
+<target name="compil" depends="init">
+	<copy todir="build/META-INF"><fileset dir="src/jdcm/META-INF"/></copy>
+	<javac srcdir="src" destdir="build" classpath="../../../jdcm.jar" includeantruntime="false"/>
+</target>
+
+<!-- Dist -->
+<target name="dist" depends="compil">
+	<jar jarfile="dist/imageio.jar" basedir="build"/>
+</target>
+</project>

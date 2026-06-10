@@ -1,0 +1,19 @@
+<project name="dcm2img" default="dist" basedir=".">
+
+<!-- init -->
+<target name="init" >
+	<mkdir dir="dist"/>
+	<mkdir dir="build"/>
+</target>
+
+<!-- compil -->
+<target name="compil" depends="init">
+	<copy file="../imageio/dist/imageio.jar" todir="dist"/>
+	<javac srcdir="src" destdir="build" classpath="../../../jdcm.jar;dist/imageio.jar" includeantruntime="false"/>
+</target>
+
+<!-- Dist -->
+<target name="dist" depends="compil">
+	<jar jarfile="dist/dcm2img.jar" basedir="build"/>
+</target>
+</project>

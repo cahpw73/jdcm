@@ -1,0 +1,1 @@
+java -cp img2dcm.jar;../../jdcm.jar;imageio.jar Img2dcm  %1 %2 %3 %4 %5 %6 %7

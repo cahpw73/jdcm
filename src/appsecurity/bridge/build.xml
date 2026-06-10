@@ -1,0 +1,18 @@
+<project name="sslBridge" default="dist">
+	<!-- init -->
+	<target name="init">
+		<mkdir dir="dist"/>
+		<mkdir dir="build"/>
+	</target>
+
+	<!-- Compil -->
+	<target name="compil" depends="init">
+		<javac srcdir="src" destdir="build" classpath="../../../jdcm.jar" includeantruntime="false"/>
+	</target>
+
+	<!-- Dist -->
+	<target name="dist" depends="compil">
+		<jar jarfile="dist/dcmproxy.jar" basedir="build"/>
+	</target>
+</project>
+

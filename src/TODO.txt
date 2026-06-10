@@ -1,0 +1,1000 @@
+CONFORMANCE STATEMENT
+---------------------
+
+AE SPECIFICATIONS
+-----------------
+
+SCP
+
+Association Establishment Policies
+----------------------------------
+The DICOM standard application context name, which is always proposed, is:
+Application context name 1.2.840.10008.3.1.1.1
+
+The maximum PDU length can be configured at installation time in the range 4096..131072 bytes.
+The default is 16384 bytes.
+
+SOP Class extended negotiation is not supported.
+
+
+ Number of Associations
+The number of parallel associations is only limited by the resources of the underlying operating
+system.
+
+3.1.1.3 Asynchronous Nature
+Asynchronous mode of operation is not supported.
+
+3.1.1.4 Implementation Identifying Information
+The implementation UID of this application is:
+OFFIS DCMTK 3.5.0 Implementation Class UID 1.2.276.0.7230010.3.0.3.5.0
+
+
+
+SCU
+
+The DICOM standard application context name, which is always proposed, is:
+Application context name 1.2.840.10008.3.1.1.1
+
+The maximum PDU length can be configured at installation time in the range 4096..131072 bytes.
+The default is 16384 bytes.
+SOP Class extended negotiation is not supported.
+
+
+SCU will only propose a single association. However, multiple instances of Store SCU may be
+running at the same time. The number of parallel instances is only limited by the resources of the
+underlying operating system.
+
+3.2.1.3 Asynchronous Nature
+Asynchronous mode of operation is not supported.
+
+
+3.2.1.4 Implementation Identifying Information
+The implementation UID of this application is:
+OFFIS DCMTK 3.5.0 Implementation Class UID 1.2.276.0.7230010.3.0.3.5.0
+
+Support C-DIMSE and N-DIMSE commands
+------------------------------------
+
+Support for all VRs
+-------------------
+
+
+Dicom Reader
+------------
+All DicomMEdia
+with all syntax transfer
+
+
+4 COMMUNICATION PROFILES
+------------------------
+
+4.1 Supported Communication Stacks
+DICOM Upper Layer over TCP/IP is supported.
+4.2 OSI Stack
+Not supported.
+4.3 TCP/IP Stack
+The TCP/IP stack is inherited from the underlying operating system
+
+4.3.1 API
+The library makes use of the Socket JAVA JDSK API.
+
+
+4.3.2 Physical Media Support
+DICOM is indifferent to the physical medium over which TCP/IP executes.
+
+
+5 EXTENSIONS / SPECIALIZATIONS / PRIVATIZATIONS
+5.1 Standard Extended/Specialized/Private SOPs
+
+
+5.2 Private Transfer Syntaxes
+Not supported or negotiated.
+
+
+
+6 CONFIGURATION
+
+
+
+
+
+6.1 AE Title / Presentation Address Mapping
+------------------------------------
+The mapping of application entity titles to presentation addresses is configurable  at runtime
+
+
+SCP
+---
+For the SCP component, the following parameters are configurable:
+
+� Maximum PDU size (4096..131072)
+� Application entity title (default: DCMPSTAT). This entity title is also used by Store SCU and Print
+SCU.
+
+List SOP Class suported
+List de transfer sntax suported
+
+
+SCU
+---
+For the Store SCU component, the following parameters are configurable for each send target:
+Called application entity title
+� Maximum PDU size (4096..131072)
+. List SOP Class supported
+
+
+
+
+
+
+
+
+
+
+
+
+This application uses its own local code dictionary to facilitate the code entry in the SR editor. The
+dictionary is stored in a simple, extensible text file which is loaded during application start.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+select distinct object(p) from Player p
+where p.salary between ?1 and ?2
+
+select distinct object(p) from Player p
+where p.salary between ?1 and ?2
+
+
+
+--create row
+INSERT INTO "PlayerBeanTable" ( "name" , "playerId" , "position" , "salary" ) VALUES (  ?  ,  ?  ,  ?  ,  ?  )
+
+--create table
+INSERT INTO "PlayerBeanTable" ( "name" , "playerId" , "position" , "salary" ) VALUES (  ?  ,  ?  ,  ?  ,  ?  )
+
+--deleterow
+INSERT INTO "PlayerBeanTable" ( "name" , "playerId" , "position" , "salary" ) VALUES (  ?  ,  ?  ,  ?  ,  ?  )
+
+-- find by primarykey
+SELECT "playerId" FROM "PlayerBeanTable" WHERE "playerId" = ? 
+
+
+--loadRow
+SELECT "playerId" FROM "PlayerBeanTable" WHERE "playerId" = ? 
+
+
+select distinct object(p) from Patient p
+where p.patientName = ?1
+
+
+ UserInfo.cs UserInfo.java Convertido con problemas 4 0 4 
+ 
+Problemas de conversi�n de jdcm.UserInfo.UserInfo(int,java.lang.String,java.lang.String,HashMap): 
+# Tipo Gravedad Descripci�n 
+1 Tareas pendientes 2 El equivalente en .NET de method 'java.lang.Throwable.getMessage' puede devolver un valor diferente. 
+ 
+Problemas de conversi�n de jdcm.UserInfo.toString(): 
+# Tipo Gravedad Descripci�n 
+1 Tareas pendientes 2 El equivalente en .NET de method 'java.Object.toString' puede devolver un valor diferente. 
+2 Tareas pendientes 2 El equivalente en .NET de method 'java.Object.toString' puede devolver un valor diferente. 
+3 Tareas pendientes 2 El equivalente en .NET de method 'java.Object.toString' puede devolver un valor diferente. 
+ 
+ 
+ VPresContext.cs VPresContext.java Convertido con problemas 1 0 1 
+
+
+
+
+
+
+PROBLEM:   XA-MONO2-14-16.dcm littel explicit --> littel implicit
+Test with OF
+Bank option
+Test Conv
+Doc 
+conformance of Accusoft
+CVS
+
+
+DicomFile.html 699  Stats 
+DicomElement.html 490  Stats  
+DicomSet.html 437  Stats  
+DicomDir.html 385  Stats  
+DimseService.html 317  Stats  
+DCMServer.html 301  Stats  
+StaticProperties.html 248  
+A_Associate.html 202  Stats  
+C_Find.html 175  Stats  
+C_Store.html 154  Stats  
+C_Move.html 148  Stats  
+C_Echo.html 143  Stats  
+A_Abort.html 136  Stats  
+DicomGroup.html 134  Stats  
+DicomSequence.html 114  Stats  
+DCMCodec.html 112  Stats  
+C_Get.html 95  Stats  
+DicomRecord.html 85  Stats  
+A_Release.html 47  Stats  
+N_Action.html 32  Stats  
+N_Get.html 31  Stats  
+N_Event_Report.html 24  Stats  
+N_Create.html 16  Stats  
+N_Set.html 16  Stats
+N_Delete.html 13  Stats  
+
+
+99 USD
+
+
+
+<form action="https://www.paypal.com/cgi-bin/webscr" method="post">
+<input type="hidden" name="cmd" value="_s-xclick">
+<input type="image" src="https://www.paypal.com/en_US/i/btn/x-click-but23.gif" border="0" name="submit" alt="Make payments with PayPal - it's fast, free and secure!">
+<input type="hidden" name="encrypted" value="-----BEGIN PKCS7-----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-----END PKCS7-----
+">
+</form>
+
+
+
+
+
+990
+
+
+
+<form action="https://www.paypal.com/cgi-bin/webscr" method="post">
+<input type="hidden" name="cmd" value="_s-xclick">
+<input type="image" src="https://www.paypal.com/en_US/i/btn/x-click-but23.gif" border="0" name="submit" alt="Make payments with PayPal - it's fast, free and secure!">
+<input type="hidden" name="encrypted" value="-----BEGIN PKCS7-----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-----END PKCS7-----
+">
+</form>
+
+
+
+
+
+-------------------
+
+
+
+	// Patient Level
+	private String patientID;
+	private String patientName;
+	getPatientBirthDate();
+getPatientSex()
+
+	// Study level
+	private String studyDate;
+	private String studyTime;
+	private String accessionNumber; 
+	private String studyID;
+	private String studyInstanceUID;
+	
+	// Series level
+	private String modality;
+	private String seriesNumber;
+	private String seriesInstanceUID;
+	
+	// Image level
+	private String instanceNumber;
+	private String SOPInstanceUID;
+
+
+-Test General
+-Write Release imgServer
+
+
+
+
+<TODO>
+
+HTMLReport   icons photos size photos
+imageio		Reader complete
+
+ImgServer		good
+imageDir	calculate offsets
+
+
+<<<<<<<Issues>>>>>>>>>>>
+01 - JPEG baseline encoding is limited to 12 bits 
+02 - palettes no supoorted
+03 - JDCM dcm2xml  and not JDCM xml2dcm
+04 - (No value availble) <---> for unkonow tag
+
+06 - 
+- <sequence tag="0040,08ea" vr="SQ" name="Measurement Units Code Sequence">
+- <item len="60">
+- <element tag="fffe,e00d" vr="" vm="0" len="0" name="Item Delimitation" /> 
+
+07
+Dictionary
+- US or SS
+
+o8 -
+ or in VR dictionary
+
+
+Add --- supp-2004 add retired with RETIRED option
+
+
+
+
+DICOM-DIR
+HTML-PAGE
+
+
+
+TNHSP6UU21E91AK
+System.setProperty("jdcm.key","TNHSP6UU21E91AK");
+<<<--->>>>>>>>>>>>>>>>>>>
+TNH-SP6U-U21E-91AK
+
+<<<---->> options pay pal
+
+1-Paypal optional acount
+2-calculating Shipping - Handling and Tax
+3 no autoreturn 
+
+
+4-developper central test
+
+New buttons
+
+Developper
+
+<form action="https://www.paypal.com/cgi-bin/webscr" method="post">
+<input type="hidden" name="cmd" value="_s-xclick">
+<input type="image" src="https://www.paypal.com/en_US/i/btn/x-click-but9.gif" border="0" name="submit" alt="Make payments with PayPal - it's fast, free and secure!">
+<input type="hidden" name="encrypted" value="-----BEGIN PKCS7-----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-----END PKCS7-----
+">
+</form>
+
+
+Runtime
+
+<form action="https://www.paypal.com/cgi-bin/webscr" method="post">
+<input type="hidden" name="cmd" value="_s-xclick">
+<input type="image" src="https://www.paypal.com/en_US/i/btn/x-click-but9.gif" border="0" name="submit" alt="Make payments with PayPal - it's fast, free and secure!">
+<input type="hidden" name="encrypted" value="-----BEGIN PKCS7-----MIIHLwYJKoZIhvcNAQcEoIIHIDCCBxwCAQExggEwMIIBLAIBADCBlDCBjjELMAkGA1UEBhMCVVMxCzAJBgNVBAgTAkNBMRYwFAYDVQQHEw1Nb3VudGFpbiBWaWV3MRQwEgYDVQQKEwtQYXlQYWwgSW5jLjETMBEGA1UECxQKbGl2ZV9jZXJ0czERMA8GA1UEAxQIbGl2ZV9hcGkxHDAaBgkqhkiG9w0BCQEWDXJlQHBheXBhbC5jb20CAQAwDQYJKoZIhvcNAQEBBQAEgYAOC2O+KsXJnjN4oeRZR2JbJ0tiB/6M+X8d9ktcNBSCABLqyB1lYEr39JLKrrOgotd2hjfGz2wJLx6FiW18hy2/ULpL3DifqvhO//Rp1TGLngUp6y2BS5IJMdspMmStAdoUUVoiSE+wgKlz1CHsWec5/99k/04YfdPT6PEE108XQjELMAkGBSsOAwIaBQAwgawGCSqGSIb3DQEHATAUBggqhkiG9w0DBwQIblBG5HsgJyuAgYiIkGfnQ0jGvJ+2/XxQ5lYdKv0kX8C7tIOjIWs6ots4EiCe4A5R6NinUu4FJVbrVWBZo0xZJJkZRuUqesTvTlJRmI3AAVDDopY4wkZhJ6/QvhRuhAe2uUlirYIIreDx4E4rlYbGdJnuDlnSBAf9b4Qa1kYSeMWeACaQADYwGK2d8oWhfTbSc53OoIIDhzCCA4MwggLsoAMCAQICAQAwDQYJKoZIhvcNAQEFBQAwgY4xCzAJBgNVBAYTAlVTMQswCQYDVQQIEwJDQTEWMBQGA1UEBxMNTW91bnRhaW4gVmlldzEUMBIGA1UEChMLUGF5UGFsIEluYy4xEzARBgNVBAsUCmxpdmVfY2VydHMxETAPBgNVBAMUCGxpdmVfYXBpMRwwGgYJKoZIhvcNAQkBFg1yZUBwYXlwYWwuY29tMB4XDTA0MDIxMzEwMTMxNVoXDTM1MDIxMzEwMTMxNVowgY4xCzAJBgNVBAYTAlVTMQswCQYDVQQIEwJDQTEWMBQGA1UEBxMNTW91bnRhaW4gVmlldzEUMBIGA1UEChMLUGF5UGFsIEluYy4xEzARBgNVBAsUCmxpdmVfY2VydHMxETAPBgNVBAMUCGxpdmVfYXBpMRwwGgYJKoZIhvcNAQkBFg1yZUBwYXlwYWwuY29tMIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQDBR07d/ETMS1ycjtkpkvjXZe9k+6CieLuLsPumsJ7QC1odNz3sJiCbs2wC0nLE0uLGaEtXynIgRqIddYCHx88pb5HTXv4SZeuv0Rqq4+axW9PLAAATU8w04qqjaSXgbGLP3NmohqM6bV9kZZwZLR/klDaQGo1u9uDb9lr4Yn+rBQIDAQABo4HuMIHrMB0GA1UdDgQWBBSWn3y7xm8XvVk/UtcKG+wQ1mSUazCBuwYDVR0jBIGzMIGwgBSWn3y7xm8XvVk/UtcKG+wQ1mSUa6GBlKSBkTCBjjELMAkGA1UEBhMCVVMxCzAJBgNVBAgTAkNBMRYwFAYDVQQHEw1Nb3VudGFpbiBWaWV3MRQwEgYDVQQKEwtQYXlQYWwgSW5jLjETMBEGA1UECxQKbGl2ZV9jZXJ0czERMA8GA1UEAxQIbGl2ZV9hcGkxHDAaBgkqhkiG9w0BCQEWDXJlQHBheXBhbC5jb22CAQAwDAYDVR0TBAUwAwEB/zANBgkqhkiG9w0BAQUFAAOBgQCBXzpWmoBa5e9fo6ujionW1hUhPkOBakTr3YCDjbYfvJEiv/2P+IobhOGJr85+XHhN0v4gUkEDI8r2/rNk1m0GA8HKddvTjyGw/XqXa+LSTlDYkqI8OwR8GEYj4efEtcRpRYBxV8KxAW93YDWzFGvruKnnLbDAF6VR5w/cCMn5hzGCAZowggGWAgEBMIGUMIGOMQswCQYDVQQGEwJVUzELMAkGA1UECBMCQ0ExFjAUBgNVBAcTDU1vdW50YWluIFZpZXcxFDASBgNVBAoTC1BheVBhbCBJbmMuMRMwEQYDVQQLFApsaXZlX2NlcnRzMREwDwYDVQQDFAhsaXZlX2FwaTEcMBoGCSqGSIb3DQEJARYNcmVAcGF5cGFsLmNvbQIBADAJBgUrDgMCGgUAoF0wGAYJKoZIhvcNAQkDMQsGCSqGSIb3DQEHATAcBgkqhkiG9w0BCQUxDxcNMDQwNzMwMTEwMjUzWjAjBgkqhkiG9w0BCQQxFgQUFE/RmH3vvJ4T8Z+v9k8nG412FDcwDQYJKoZIhvcNAQEBBQAEgYBoxRef/4cTAfdiLnTBZt7a1sAhMtMzJW8zYegKQ72adDcHHdND2+P8OjGfVGr294r2AfLpmsC3fNCVkJe2T+XeGp8QyEsPqN2lwg9u7/y6biG7J/QhJwcQ+tYqjze2ENX5TOITeeUFyIg5TLt15CpIBehUGFSesu/GDMoLkD2P8w==-----END PKCS7-----
+">
+</form>
+
+
+
+
+
+
+
+hohler@internet.no
+
+
+Version 1.4.0
+-------------
+
+Dicom Record TreeElements
+
+ImgServer
+StoreServer
+QRServer
+
+DicomDir
+DicomRecord
+
+Palette
+Imagecodec
+
+Test XML2dcm with output dcm2xml
+
+	writeRQ();
+Hashtable readRPS();
+
+Hashtable readRQ();
+	writeRPS();
+
+
+
+
+
+
+
+
+
+TODO:
+
+toolkit: C_Echo C_Store C_Find C_Move DimseService DicomElement
+dcm2xml:  k++ add +Wb
+
+Test of *.bat s
+
+
+
+
+TEST- PROGRAMME
+
+STORE SCU / SCP
+---------------
+JDCM StoreSCU  --> StoreSCP (DCMTK)
+JDCM StoreSCU  --> StoreSCP (JDICOM)
+DCMTK StoreSCU  --> StoreSCP (JDCM)
+JDCM StoreSCU  --> StoreSCP (JDCM)
+
+FindSCU		-->	Server (DCMTK)
+MoveSCU		-->	Server (DCMTK)
+GetSCU		-->     Server (DCMTK)
+
+DCMPROXY
+--------
+Echo  (JDCM)   --> Imagectn
+FindSCU (JDCM)  --> Imagectn
+MoveSCU (JDCM)  --> Imagectn
+StoreSCU(JDCM)  --> Imagectn
+
+
+
+SSLStoreSCU
+-----------
+SSLStoreSCP
+-----------
+Test OK with and without client authentification
+
+
+XML2DCM
+-------
+OK
+
+DCM2XML
+-------
+
+
+
+
+SSLDCMPROXY
+-----------
+
+
+
+
+DCM2IMG
+-------
+
+IMG2DCM
+-------
+
+IMAGEIO
+-------
+
+
+TESTReadWriter
+--------------
+
+
+DCMCONV
+-------
+Issues:  JPEG baseline encoding is limited to 12 bits:
+
+
+///
+Issues
+0100 Images with sored bits > 8 not compressed.
+0200 Images with palette not compressed.
+0300 TA to String in DiocmElement
+
+OK
+A_Abort
+A_Release
+DicomSet
+DicomGroup
+DCMServer
+DicomSequence
+C_Store
+C_Echo
+C_Find
+C_Get
+C_Move
+DimseService
+DicomFile
+DicomElement
+
+ImageCodec
+StaticProperties
+
+DicomGroup.setLength(syt)
+
+
+Issues:
+
+00001	Test calculate group if present
+00002	Test C_Get
+00003	Test Normalized
+00004	Header in jpeg
+00005	View in deflated
+
+
+
+
+
+VR
+vr.equals("SL") || vr.equals("UL") || vr.equals("IS") || vr.equals("US") vr.equals("SS")
+
+vr.equals("AE") || vr.equals("AS") || vr.equals("CS") || vr.equals("DS")|| vr.equals("IS")
+vr.equals("LO")|| vr.equals("LT")|| vr.equals("PN")|| vr.equals("SH")|| vr.equals("SS")|| 
+vr.equals("ST")|| vr.equals("UI")|| vr.equals("UN")|| vr.equals("UT")|| vr.equals("DT")||
+vr.equals("DA")|| vr.equals("TM")
+
+vr.equals("FL") || vr.equals("FD")
+
+(vr.equals("OB") ||  vr.equals("OW") 
+
+SQ
+
+
+
+
+
+OF
+AT
+
+27
+
+
+SSL
+---
+
+enable
+
+[SSL_RSA_WITH_RC4_128_MD5,
+ SSL_RSA_WITH_RC4_128_SHA,
+ *SSL_RSA_WITH_3DES_EDE_CBC_SHA,
+ SSL_DHE_DSS_WITH_3DES_EDE_CBC_SHA,
+ SSL_RSA_WITH_DES_CBC_SHA,
+ SSL_DHE_DSS_WITH_DES_CBC_SHA,
+ SSL_RSA_EXPORT_WITH_RC4_40_MD5,
+ SSL_DHE_DSS_EXPORT_WITH_DES40_CBC_SHA]
+
+
+supported
+
+[SSL_RSA_WITH_RC4_128_MD5,
+ SSL_RSA_WITH_RC4_128_SHA,
+ SSL_RSA_WITH_3DES_EDE_CBC_SHA,
+ SSL_DHE_DSS_WITH_3DES_EDE_CBC_SHA,
+ SSL_RSA_WITH_DES_CBC_SHA,
+ SSL_DHE_DSS_WITH_DES_CBC_SHA,
+ SSL_RSA_EXPORT_WITH_RC4_40_MD5,
+ SSL_DHE_DSS_EXPORT_WITH_DES40_CBC_SHA,
+ SSL_RSA_WITH_NULL_MD5,
+ SSL_RSA_WITH_NULL_SHA,
+ SSL_DH_anon_WITH_RC4_128_MD5,
+ SSL_DH_anon_WITH_3DES_EDE_CBC_SHA,
+ SSL_DH_anon_WITH_DES_CBC_SHA,
+ SSL_DH_anon_EXPORT_WITH_RC4_40_MD5,
+ SSL_DH_anon_EXPORT_WITH_DES40_CBC_SHA]
+
+----
+IDEE
+----
+
+Facteurs cl�e de r�ussite
+-------------------------
+
+								
+-- Utilisation souple								40
+	Parser les DataElements les Sequences pour la manipulation de data
+	Manipuler les protocole pour les transfers
+
+-- Compatible a partir de jdk 1.2 et multiplataforme PC UNIX MAC		30
+
+
+-- Facile construction de applications a partir du toolkit			30
+	imageIO pour coneversion desformats
+	SSL transfert securis�e
+	visualisateurs
+	Relais
+	Compresion decompresion de donn�es
+
+-- Simple utilisation								30
+
+-- Vitesse de transfert								20
+
+
+
+Autres facteurs cl�es
+---------------------
+
+-- Page Web	 no geosities plus profesionnelle, ajouter la data de mise a jour
+
+-- Design de la page non complique functionelle
+
+-- Reputation du produit bugs,suplesse,simplicit�				
+
+
+Evolution Previsisble	
+---------------------
+
+-- Utilisation souple								
+	Parser les DataElements les Sequences pour la manipulation de data
+	Manipuler les protocole pour les transfers
+
+	Laisser le noyau souple
+
+-- Compatible a partir de jdk 1.2 et multiplataforme PC UNIX MAC		
+	rester compatible 1.2	
+
+-- Facile construction d'applications a partir du toolkit			
+	imageIO pour coneversion desformats
+	SSL transfert securis�e
+	visualisateurs
+	Relais
+	Compresion decompresion de donn�es
+	Applications web
+
+	Developper de module independents qui font ca
+	possible distribution en beta independant
+
+-- Simple utilisation
+	Laisser le noyau simple
+
+-- Vitesse de transfert
+
+	Pas d'interference avec le transfert
+
+
+Autres facteurs cl�s
+---------------------
+
+-- Page Web	 no geosities plus profesionnelle
+
+-- Design de la page non complique functionelle ajouter la data de mise a jour
+	
+   regarder autres applications rester simple   google, java.su.com	
+   regarder les mode de payement			
+   Reagrder la concurrences, les prix, le resources , les point forts, les point faibles
+
+March� potentiel
+----------------
+
+Observation du milieux 
+reperer les besoins
+
+Developeur DICOM
+	calit�es
+
+Tecnicien  DICOM
+	Adapt� a son besoin
+	nouveau projet c++ semblable Dicom Eye
+
+
+Facteurs cl�e de r�ussite
+-------------------------
+
+								
+-- Utilisation souple								40
+	Parser les DataElements les Sequences pour la manipulation de data
+	Manipuler les protocole pour les transfers
+
+Atouts		Connaisance designe patterns
+du createur	Connaisance points forts et faibles
+		Experiences avec des autres toolkits
+
+Atouts 		Connaissance insufisante des besoins (utilisateur tecnicien)
+du createur
+
+
+-- Compatible a partir de jdk 1.2 et multiplataforme PC UNIX MAC		30
+
+	depends de l'avenir de java
+
+-- Facile construction de applications a partir du toolkit			30
+	imageIO pour coneversion desformats
+	SSL transfert securis�e
+	visualisateurs
+	Relais
+	Compresion decompresion de donn�es
+
+Atous 		Quelques connaaissances
+du createur
+
+Atouts 		Temps de developpement test et environement de test
+du createur
+
+-- Simple utilisation								30
+
+
+-- Vitesse de transfert								20
+
+
+
+
+Autres facteurs cl�es
+---------------------
+
+-- Page Web	 no geosities plus profesionnelle, ajouter la data de mise a jour
+
+	Pas de cite profesionelle.
+
+-- Design de la page non complique functionelle
+
+-- Reputation du produit bugs,suplesse,simplicit�				
+
+	Esprit math
+	Bonne gestion des versions
+
+
+Batir les plans 
+----------------
+
+*Caracteristiques du marche exploit�
+-Clientele
+	Developpeurs DICOM
+	Tecniciens DICOM
+
+-Etendue geo
+WEB
+
+-Concurrneces
+Attaquer les concurrents dans ces points faibles
+
+
+*Caracteristiques des services et de produits commercialis�es
+-- Utilisation souple								
+	Parser les DataElements les Sequences pour la manipulation de data
+	Manipuler les protocole pour les transfers
+-- Compatible a partir de jdk 1.2 et multiplataforme PC UNIX MAC
+-- Facile construction de applications a partir du toolkit
+	imageIO pour coneversion desformats
+	SSL transfert securis�e
+	visualisateurs
+	Relais
+	Compresion decompresion de donn�es
+-- Simple utilisation
+-- Vitesse de transfert
+
+Politique de vente apres vente
+Politique de fabriacation
+politique d'investisment et de financement
+Politique pour controler la gestion
+
+Image de marque que l'on desire cr�er dans l'esprit des clients
+	Simple, souple a tout sorte d'applications ,multiplataforme
+	Politique des prix
+	Publicite promotion
+	news,
+	
+
+
+TIPS CVS
+--------
+cvs co -r release_1_1_0_branch javaDicom/jdcm
+cvs co javaDicom/jdcm
+
+cvs tag release_1_1_dev 
+
+
+
+
+
+*** Cluni DICOM samples
+ftp://medical.nema.org/MEDICAL/Dicom/DataSets/WG04/
+http://www.pixelmed.com/software/
+
+ *** I have a set of DICOM images, and I have to put it in the web.
+
+ *** I have some problems because I have to meke images anonymous to write an image converter to convert bmp to dicom format.
+
+ *** Todd already explained that it is not always possible to select the optimum VOI settings for a DICOM image file automatically. Therefore, the generic
+
+ *** dcm2pnm and dcmj2pnm tools require to select the VOI settings manually on
+the command line.
+
+
+ *** this works really fine, but the "dcmdump" did not print the name, which I used in the dictionary file /usr/local/dicom/lib/dicom.dic e.g.
+ It is possible to reconfig the tool for using the suggested names?
+
+ *** Two ready-to-use commandline tools might be of particular interest: dcmcjpeg
+converts uncompressed DICOM images to JPEG compressed format and dcmdjpeg
+
+ *** I'm trying to use the  DicomImage Class of the dcmtk libraries in order to convert multiframe images to avi files.
+
+ *** We are looking for an open source Java API for decoding DICOM images
+with compressed image data.
+
+ *** We are using ImageJ and Sun's ImageIO to read and write DICOM files to
+various other formats(like jpeg-lossless). Here is our understanding
+of what ImageJ supports: DICOM image with uncompressed(raw) image
+data.
+
+ *** Where can I find an Java API/source code that I can use to
+decode(read)DICOM image with image data compressed with various
+compression algorithms(e.g. RLE).
+
+ *** Also is it a common practice to compress the whole DICOM file (not
+just the image data)? How do I uncompress these files using the
+relevant decoder.
+
+ *** bINARY Quer y Retrieve TOOL
+ *** For N-Services plus generale --> C_GET
+
+
+ *** Proxy secure 
+
+
+Hi,
+
+I wonder how two DICOM compliant machines would encode European names
+when they exchange the message.
+
+I am not familiar with unicode, but I think you can specify what
+character set (Latin, Arabic...) in the Character Set tag. However,
+what value should it be if the name contains European characters?
+
+Secondly, this tag doesn't govern how the name is actually encoded,
+right? Applications can choose to encode those characters using UTF-8
+or UTF-16 or whatever... if so, how does the receiver of the message
+know which scheme to decode the value?
+
+Can anyone explain how the devices work in such situation?
+
+Thanks
+Post a follow-up to this message
+
+Message 2 in thread 
+From: David Clunie (dclunie@dclunie.com)
+Subject: Re: How to encode European characters 
+ 
+  
+View this article only 
+Newsgroups: comp.protocols.dicom
+Date: 2004-02-29 03:56:51 PST 
+ 
+
+Thanh wrote:
+
+ > I wonder how two DICOM compliant machines would encode European names
+ > when they exchange the message.
+ >
+ > I am not familiar with unicode, but I think you can specify what
+ > character set (Latin, Arabic...) in the Character Set tag. However,
+ > what value should it be if the name contains European characters?
+ >
+ > Secondly, this tag doesn't govern how the name is actually encoded,
+ > right? Applications can choose to encode those characters using UTF-8
+ > or UTF-16 or whatever... if so, how does the receiver of the message
+ > know which scheme to decode the value?
+
+Specific Character Set (0008,0005) is the only means to determine
+what encoding is in use in the dataset.
+
+It specifies those character sets that may be used to encode those
+value representations affected by the choice of character set
+(see PS 3.5 6.1.2.2 for which those are), including names (PN).
+
+Specific Character Set (0008,0005) is usually absent, which
+constrains strings to strictly ISO 646 (7-bit US-ASCII).
+
+Otherwise, it usually has a single value, which means that all strings
+are in the specified character set, and no other.
+
+It may be multivalued only when code extension techniques are
+in use, and so far that means using ISO 2022 escape sequences
+to switch between (only) those character sets listed in Specific
+Character Set (0008,0005).
+
+The most common value seen for Specific Character Set (0008,0005)
+is a single value "ISO_IR 100", which indicates that the Latin-1
+ISO 8859-1 characters are available in the higher half (G1) of
+the 8 bit characters in addition to ISO 646 (US-ASCII) in the
+lower half (G0).
+
+ISO 8859-1 covers most Western European characters, hence its
+popularity.
+
+ISO 8859-1 is equivalent to part of ECMA 94, which is available
+at:
+
+ http://www.ecma-international.org/publications/files/ecma-st/ECMA-094.pdf
+
+See also:
+
+ http://czyborra.com/charsets/iso8859.html
+
+Very recently, as part of the effort to support Chinese characters,
+Unicode has also been added to DICOM. See CP 252 at:
+
+ ftp://medical.nema.org/medical/dicom/final/cp252_ft.pdf
+
+The side effect of introducing CP 252 is that theoretically one
+could now use "ISO_IR 192" as a value for Specific Character Set
+(0008,0005) pretty much all the time, and thus use UTF-8 encoding
+for all value representations affected by Specific Character Set
+(0008,0005), including European characters.
+
+Note however, that "ISO_IR 100" ISO 8859-1 encoded strings with
+European characters are not encoded the same way as are "ISO_IR 192"
+UTF-8 encoded strings, though in both cases the lower 7 bit
+characters are the same, US-ASCII. See for example:
+
+ http://czyborra.com/utf/latin1.txt
+
+Since for the time being the vast majority of DICOM systems support
+"ISO_IR 100" and not yet "ISO_IR 192", it would be wise to continue
+encoding Western European characters in "ISO_IR 100", and to continue
+to be able to decode "ISO_IR 100", though it would be desirable to
+add the ability to decode "ISO_IR 192" if you are able.
+
+david
+
+PS. For some sample encoded test DICOM files in various character
+sets, see:
+
+ http://www.dclunie.com/images/charset/
+Post a follow-up to this message
+
+Message 3 in thread 
+From: Marco Eichelberg (eichelberg_nospam@offis.de)
+Subject: Re: How to encode European characters 
+ 
+  
+View this article only 
+Newsgroups: comp.protocols.dicom
+Date: 2004-03-02 00:53:27 PST 
+ 
+
+Thanh wrote:
+> I wonder how two DICOM compliant machines would encode European names
+> when they exchange the message.
+> I am not familiar with unicode, but I think you can specify what
+> character set (Latin, Arabic...) in the Character Set tag. However,
+> what value should it be if the name contains European characters?
+
+At the time being, Unicode is not used by any DICOM application for 
+handling European character sets, at least none that I am aware of.
+Support for Unicode has been added to DICOM only recently. Over time,
+this extension might be used in Europe, but currently it is not.
+
+The character set is defined for the complete DICOM data set (e.g. file 
+or message). Attribute (0008,0005) SpecificCharacterSet determines how
+certain data types such as PN or LT have to be interpreted. I believe
+this is well described in Part 5 of the DICOM standard.
+
+In Europe, most systems support the ISO Latin 1 alphabet (ISO 8859-1),
+which is identified by "ISO_IR 100" in (0008,0005) SpecificCharacterSet.
+This 8 bit alphabet is sufficient to express most western and central 
+European languages. It is not sufficient all European languages, though.
+Icelandic, Lithuanian, Turkish for example require additional accented
+characters that are defined in other Latin alphabets such as Latin 2
+(ISO 8859-2). While that is officially supported in DICOM, I have not
+yet seen implementations using or supporting it.
+Greek, Cyrillic, Hebrew and Arabic can be handled the same way (there
+are other ISO 8859 alphabets for that) except for right-to-left printing
+in Hebrew and Arabic of course.
+
+> Secondly, this tag doesn't govern how the name is actually encoded,
+> right? Applications can choose to encode those characters using UTF-8
+> or UTF-16 or whatever... if so, how does the receiver of the message
+> know which scheme to decode the value?
+
+DICOM never uses UTF-16. When Unicode is supported, it is always UTF-8.
+
+Regards,
+Marco Eichelberg
+OFFIS
+
+
+colors
+
+R 169, G 195 B 153
+R 81   G 145  A 7
+
+R 0	G 102 B 51 

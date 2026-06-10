@@ -1,0 +1,6 @@
+*.class
+build/*
+jdcm.jar
+shrinklog.xml
+expiration.properties
+sharedlink.properties

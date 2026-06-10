@@ -1,0 +1,30 @@
+<!ELEMENT file-format ( meta-header, data-set ) >
+
+<!ELEMENT meta-header ( element+ ) >
+<!ATTLIST meta-header xfer NMTOKEN #REQUIRED >
+<!ATTLIST meta-header name CDATA #IMPLIED >
+
+<!ELEMENT data-set ( element | sequence )* >
+<!ATTLIST data-set xfer NMTOKEN #REQUIRED >
+<!ATTLIST data-set name CDATA #IMPLIED >
+
+<!ELEMENT element ( CDATA ) >
+<!ATTLIST element binary ( yes | no ) "no" >
+<!ATTLIST element len NMTOKEN #REQUIRED >
+<!ATTLIST element name CDATA #IMPLIED >
+<!ATTLIST element tag CDATA #REQUIRED >
+<!ATTLIST element vm NMTOKEN #REQUIRED >
+<!ATTLIST element vr NMTOKEN #REQUIRED >
+
+<!ELEMENT sequence ( item* | pixel-item* ) >
+<!ATTLIST sequence len NMTOKEN #IMPLIED >
+<!ATTLIST sequence name CDATA #IMPLIED >
+<!ATTLIST sequence tag CDATA #REQUIRED >
+<!ATTLIST sequence vr NMTOKEN #FIXED "SQ" >
+
+<!ELEMENT item ( element | sequence )* >
+<!ATTLIST item len NMTOKEN #IMPLIED >
+
+<!ELEMENT pixel-item ( CDATA ) >
+<!ATTLIST pixel-item binary ( yes | hidden ) "yes" >
+<!ATTLIST pixel-item len NMTOKEN #REQUIRED >

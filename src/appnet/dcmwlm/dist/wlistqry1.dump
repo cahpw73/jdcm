@@ -1,0 +1,16 @@
+#
+# Worklist query
+#
+
+0008,0050=                    #     6,  1  AccessionNumber
+0010,0010=                    #     6,  1  PatientName
+0010,0020=                    #     6,  1  PatientID
+0010,0030=                    #     8,  1  PatientBirthDate
+0010,0040=                    #     2,  1  PatientSex
+0010,2000=                    #    18,  2  MedicalAlerts
+0010,2110=                    #    12,  2  ContrastAllergies
+0020,000d=                    #    38,  1  StudyInstanceUID
+0032,1032=                    #    10,  1  RequestingPhysician
+0032,1060=                    #     8,  1  RequestedProcedureDescription
+0040,1001=                    #     6,  1  RequestedProcedureID
+0040,1003=                    #     4,  1  RequestedProcedurePriority

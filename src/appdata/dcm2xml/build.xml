@@ -1,0 +1,20 @@
+<project name="dcm2xml" default="dist" basedir=".">
+
+<!-- init -->
+<target name="init" >
+	<mkdir dir="dist"/>
+	<mkdir dir="build"/>
+</target>
+
+<!-- compil -->
+<target name="compil" depends="init">
+	<javac srcdir="src"    destdir="build" classpath="../../../jdcm.jar" includeantruntime="false">
+	<compilerarg value="-Xlint:unchecked"/>	
+	</javac>
+</target>
+
+<!-- Dist -->
+<target name="dist" depends="compil">
+	<jar jarfile="dist/dcm2xml.jar" basedir="build"/>
+</target>
+</project>

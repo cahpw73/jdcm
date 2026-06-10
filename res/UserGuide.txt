@@ -1,0 +1,812 @@
+=============================================================
+
+JDCM
+Java DICOM toolkit
+
+=============================================================
+
+
+User’s Guide
+------------
+
+
+
+Overview
+--------
+This user’s guide is targeted toward the developer of medical 
+imaging  applications using the JDCM Tool Kit to supply DICOM
+network  or  media  functionality.  JDCM  supplies you with a 
+powerful and simplified interface to DICOM. It lets you focus
+on the important details of your application, rather than the
+often complex and confusing details of the DICOM Standard.
+
+
+
+The DICOM standard
+------------------
+The  DICOM  (Digital  Imaging  and Communications in Medicine)
+Standard  was originally developed by a joint committee of the
+American College of radiology(ACR) and the National Electrical
+Manufacturers  Association   (NEMA)  to  facilitate  the  open
+exchange  of  information  between  digital  imaging  computer
+systems in medical environments. DICOM Version 3.0 is composed
+of several hundreds of pages over sixteen separate parts. Each
+part  of  the  standard  focuses  on a different aspect of the
+DICOM protocol.
+
+
+The ACR/NEMA Standard Home Page
+http://www.nema.org/
+
+David Clunie's site (with links to the standard)
+http://www.dclunie.com/
+
+
+
+DEVELOPING DICOM APPLICATIONS
+-----------------------------
+The JDCM  Library  is 100%  pure JavaTM. Provides classes that
+represent all of the major basic components of the DICOM.
+
+DICOM Associations
+·       A_Abort 
+·       A_Associate
+·       A_Release
+·       DCMServer
+
+DICOM Messages and Message Elements
+·       DicomElement
+·       DicomSequence
+·       DicomGroup
+·       DicomSet
+·       DimseService
+
+DICOM Network Service classes
+·       C_Echo
+·       C_Find
+·       C_Get
+·       C_Move
+·       C_Store
+
+DICOM media services classes
+·       DicomFile
+·       ImageCodec
+
+DICOM and Toolkit constants
+·       StaticProperties
+
+
+
+Library Import
+--------------
+In  order  to access the classes of the JDCM class library you
+should import the jdcm package in your applications.
+
+import jdcm.*;
+
+
+
+Getting the Class Library Version
+---------------------------------
+You  can  use  the  static IMPLEMENTATION_VERSION filed of the
+StaticProperties  class to retrieve the string identifying the
+JDCM  Library  version.  The  library version string is of the
+form  JDCM-Vn.m.v  where  (n)  is major version number, (m) is
+minor version number and (v) is an interim release number.
+
+
+
+Association Management
+----------------------
+You will probably want to initiate an association if you are a
+client,or wait for an association if you are a server. Clients
+will  use  the  Constructors  of A_Associate class and servers
+will inherit the  DCMServer class.
+Before   you  establish  an  association  connection  you must
+determine what DICOM services  you  are prepared to handle and
+perhaps create  an list of proposed context to encapsulate the
+service information.
+
+A proposed context object represents:
+· One DICOM service (SOP class).
+· A set of transfer syntaxes you can support for the service.
+· Presentation Context ID assigned to context's service.
+
+
+
+Making the connection
+---------------------
+Make a TCP/IP connection with the peer DICOM entity making use
+of  the  standard java.net classes. In our example this is the
+server "localhost" at port number 104 (Default DICOM port). 
+
+
+      Socket socket = new Socket("localhost",104); 
+
+
+· Association sample 1
+In  this  example  the  application  entity title of the DICOM
+application with which we want to connect is 'ANY-SCP' and our
+own  application  entity  title is "JDCM". Propose a SOP Class
+with Implicit Little Endian syntax transfer.
+
+
+      A_Associate associate;
+      try {
+           associate = new  A_Associate(socket,"JDCM","ANY-SCP",
+                                        "1.2.840.10008.5.1.4.1.1.6.1",   //affected SOPC lass
+                                        "1.2.840.10008.1.2");            //transfert Syntax
+           ...
+      } catch(IOException e) {...}
+
+
+· Association sample 2
+Propose  a  SOP  Class  with  all  three  no-compressed syntax
+transfer.
+
+
+      A_Associate associate;
+      try {
+           associate = new A_Associate(socket,"JDCM","ANY-SCP",
+                                       "1.2.840.10008.5.1.4.1.1.6.1");   //affected SOPC lass
+           ...
+      }catch(IOException e) {...}
+
+
+· Association sample 3
+Propose a SOP Class  with  Implicit Little Endian and Explicit
+Little Endian syntax transfert and other SOP Class with  lossy
+syntax transfer. Propose both roles SCU/SCP.
+
+      Hashtable hashTable = new Hashtable();
+
+      HashSet set1 = new HashSet();
+      set1.add ("1.2.840.10008.1.2");                                     //Transfert Syntax 1
+      set1.add ("1.2.840.10008.1.2.1");                                   //Transfert Syntax 2
+      hashTable.put("1.2.840.10008.5.1.4.1.1.6.1",set1);                  //Set Affected SOP Class 1
+
+      HashSet set2 = new HashSet();                              
+      set2.add ("1.2.840.10008.1.2.4.50");                                //Transfert Syntax 2
+      hashTable.put("1.2.840.10008.5.1.4.1.1.12.1",set2);                 //Set affected SOP Class 2
+
+      A_Associate associate;
+      try {
+           associate = new A_Associate(socket,"JDCM","ANY-SCP",
+                                       hashTable,A_Associate.ROLE_BOTH);  //Set presentation  context
+           ...
+      }catch(IOException e) {...}
+
+
+ 
+
+Starting an Association Requester
+---------------------------------
+Send  the  request  to  the  peer DICOM entity and receive the
+answer.  Analyse  the response. We check to see if our request
+is accepted, or rejected. 
+
+
+      //send request
+      associate.writeRQ();
+      // read response
+      int statusRPS = associate.readRPS();
+
+      //if our request is accepted, or rejected
+      if (statusRPS == A_Associate.ASSOCIATION_REJECTED)
+          return;
+
+
+Message Exchange
+----------------
+DICOM messages are exchanged  with  other application entities
+over  the  network.  The  exchange  of  DICOMmessages  between
+applications  only  occurs over  an  open  association.  After
+the  DICOM  client  (SCU)  application  opens  an  association
+with a DICOM server (SCP), the client  sends  request messages
+to  the  server  application.  For  each  request message, the
+client receives back a corresponding response from the server.
+The  server  waits for a request message, performs the desired
+service,  and  sends  back  some  form of status to the client
+in a response message.
+
+
+Sending Network Messages
+------------------------
+You must use a sub-class of the DimseService:  C_Echo, C_Find,
+C_Get, C_move to send messages  and  relate the instance  with
+a  specific association by passing an A_Associate reference as
+a parameter to the class constructor.
+DimseServices  sub-classes require that you assign an Affected
+SOP  Class UID  to the composite message object being sent; in
+those  cases,  you  must use the setAffectedSOPClass() methode
+providing the UID.
+
+
+     C_Find find = new C_Find(associate);
+     find.setAffectedSOPClass(
+     StaticProperties.InformationModelFINDPatientRootQueryRetrieve
+     );
+
+
+To  send  request  messages  you  use  the  writeRQ()  method.
+DimseServices  sub-classes  require   that   you   assign   an
+reference  to a DicomSet  object that encapsulates the message
+to be sent (the dicomSet parameter).
+
+
+      // Dicom set encapsulate the message to be sent
+      DicomSet dicomSet = new DicomSet();
+      dicomSet.setElement(new DicomElement(0x0008,0x0052,"CS","PATIENT"));
+      dicomSet.setElement(new DicomElement(0x0010,0x0010,"PN","*"));
+      dicomSet.setElement(new DicomElement(0x0010,0x0020,"LO","*"));
+      dicomSet.setElement(new DicomElement(0x0010,0x0040,"CS","*"));
+      find.writeRQ(dicomSet);
+
+      do{
+              dicomSet = find.readRPS();
+              // retrieve the status of the response message
+              status = find.getStatus();
+      } while(status != 0);
+
+
+The  getStatus()  methode retrieve the status of the requested
+operation and must be a valid response code for the service in
+volved.  Response   codes  for  specific  DICOM  commands  are
+described  in the Class Library Reference Manual and in Part 4
+of the DICOM Standard.
+
+
+
+Releasing or Aborting the Association
+-------------------------------------
+The  DICOM  standard  requires  the  association  requester to 
+release the association when no further processing is required
+This is done using the A_Release class.
+
+
+      A_Release release = new A_Release(associate);
+      release.writeRQ();
+      release.readRPS();
+
+
+At  any  time  either  association   partner  may  abort  the 
+association. This is used only in abnormal situations.
+
+
+      A_Abort abort = new A_Abort(A_Associate associate);
+      abort.writeRQ();	
+
+
+After calling release or abort,close the association and socket
+
+
+        associate.close();
+        socket.close();
+
+
+After  no other methods should be called for associate object.
+
+
+
+Starting an Association Acceptor
+--------------------------------
+When  an  application  acts  as  an  association  receiver, it
+waits for incoming TCP/IP connections with the accept() method
+from  java.net.ServerSocket  at  a  certain port number (4567)
+and devotes a (DCMServer) thread to every incoming connection.
+You must provide a class that will process the new association.
+The class must extends the  DCMServer class.
+
+
+      public class AppSCP extends DCMServer {
+
+         public AppSCP(Socket socket){
+            super(socket);
+         }
+
+         ...
+
+         public static void main(String[] args){
+            try {
+                AppSCP        appSCP;
+                Socket        socket;
+                ServerSocket  serverSocket = new ServerSocket(4567);
+
+                while(true) {
+                    socket    = serverSocket.accept();
+                    appSCP  = new AppSCP(socket);
+                    appSCP.start();
+                }
+             } catch(Exception e){...}	
+         }
+      }
+
+
+If  you need to know about the association your class requires
+override the DCMServer A_Associate method, that will be passed
+a newly created A_Associate object. When JDCM has successfully
+started  an  association,  it will start a new thread and call
+your class's A_Associate() method. Everything you need to know
+about the association is provided in the A_Associate object.
+
+
+      public void A_Associate(A_Associate associate) throws IOException {
+            associate.readRQ();		
+            callingEntity	= associate.getCallingEntity();
+            calledEntity	= associate.getCalledEntity();
+            ...
+      }
+
+
+Before DICOM messages can be exchanged across the association,
+the  association  acceptor  must  either accept  or reject the
+association  request  from  the association requestor. If this
+application  agrees with the acceptable services, it calls the
+writeRPS()  method  to  establish  an  association between the
+two applications. If it disagrees, for  some  reason, it calls
+the reject() method.
+
+        
+      public void A_Associate(A_Associate associate) throws IOException {
+             associate.readRQ();		
+             callingEntity = associate.getCallingEntity();
+             calledEntity  = associate.getCalledEntity();
+             ...
+             if (<the service is acceptable>)
+                associate.writeRPS();
+             else
+                associate.reject(A_Associate.REJECTED_PERMANENT,A_Associate.NO_REASON_GIVEN);
+       }
+
+
+If you need process or  know about a requested Dimse services:
+C-Echo, C-Store, C-Move,C-Find,C-Get or C-CancelRQ. Your class
+requires override the DCMServer methods.
+
+
+       public void C_Echo(DimseService dimseService) throws IOException
+       public void C_Store(DimseService dimseService) throws IOException
+       public void C_Move(DimseService dimseService) throws IOException
+       public void C_Find(DimseService dimseService) throws IOException
+       public void C_Get(DimseService dimseService) throws IOException
+       public void C_CancelRQ(DimseService dimseService)
+
+
+The  general  pattern for a Dimse service method is to extract
+information from the request, process the information and then
+write the response.  A  request contains data passed between a
+client   and   the   server.   Dimse  services  implement  the
+DimseService  class.  This class defines methods for accessing
+the following information: 
+
+· Transfer Syntax Used
+· Command Set properties:MessageID,Status,Prority
+· References to message's command and message's  dataSet
+
+
+StoreSCP acceptor sample:
+
+       public void C_Store(DimseService dimseService) throws IOException {
+
+            // Get data set received	
+            DicomSet dicomSet = dimseService.readRQ();		
+            try {
+
+               // Write dicom file in hard disk 
+               ((C_Store) dimseService).writeFile("C:/receivedFile.dcm");
+               // Set succesfully response
+               dimseService.setStatus((short)0x0000);
+            } catch(IOException e) {
+               //Set failed received stream response;
+               dimseService.setStatus((short)0xA700);
+            }
+             // Write response
+             dimseService.writeRPS(null);
+       }
+
+
+If  you  need  to know about the release or abort request Your
+class  requires  override the DCMServer A_Release() method and
+the A_Abort() method.
+
+
+      public void A_Release(A_Release release) throws IOException 
+      public void A_Abort(A_Abort abort) throws IOException
+
+
+
+Association Properties
+----------------------
+The  A_Associate  class  contains  several methods that can be
+used to retrieve properties of the association.
+
+· Application Entity Title
+Each  DICOM  application  is assigned a application entity ID,
+known  also  as  the application title. The getCallingEntity()
+method  retrieves  the   application   title  of  the  calling
+application  and  the  getCalledEntity()  method retrieves the
+application title of the called application.
+
+· Implementation Class UID and Implementation Version
+The  identification of an implementation of the DICOM standard
+relies  on two pieces of information: the Implementation Class
+UID (required) and the Implementation Version Name (optional).
+The  DICOM  standard  requires that association requestors and
+acceptors notify each other of their respective Implementation
+ClassUID. The getCalledImplementationClassUID() method returns
+the  Implementation Class UID of the local application and the
+   getCalledImplementationVersion()    method    returns   the
+Implementation   Version   of   the  called  application.  The
+   getCallingImplementationClassUID()   method   returns   the
+Implementation  Class  UID  of the calling application and the
+   getCalledImplementationVersion()    method    returns   the
+Implementation Version of the called application.
+
+· Maximum PDU Sizes
+During  association  negotiation  JDCM  and  the  remote DICOM
+system  exchanged the maximum size of Protocol Data Units that
+each is willing to receive. Each system commits to send packag
+data  no  larger  than  that  negotiated for the receiver. The
+getCalledMaximunLength()  returns  the size of the largest PDU
+that   the   called   system   is   willing  to  receive.  The
+getCallingMaximunLength()   method  returns  the  size  of the
+largest PDU that the calling system is willing to receive.
+
+
+
+DimseMessage Properties
+-----------------------
+The  DimseService  class  contains several methods that can be
+used  to  retrieve  or  set  properties  of the DIMSE message:
+C-FIND, C-MOVE, C-STORE, C-ECHO.
+
+· Transfer Syntax Used
+The  getSyntaxTransfer()  method returns an String object that
+identifies the transfer syntax used to encode this message.
+
+· Contained commands and message's dataSets
+DimseService class contain references to message's command and
+message's  dataSet.  The  getCommandRPS()  and  getCommandRQ()
+method  returns  the commands requests and reponses references
+and the getDicomSet()  method returns the dataSet reference.
+
+· Command Set Properties
+The  getAffectedSOPClass()  method  returns the DICOM Affected
+SOP  Class  UID  associated  with  the  DIMSE  message.  It is
+retrieved  from attribute (0000,0002) in the message's command
+set.  The  setAffectedSOPClass()  method sets the value of the
+DICOM Affected SOP Class UID associated with the DIMSE message.
+
+· MessageID
+The  DIMSE service provider (ex JDCM) assigns a number to each
+DIMSE  request  message.  The  getMessageID() method retrieves
+that   identifying  number  from  the  command  set  attribute
+(0000,0110). 
+
+· Status
+The setStatus() and getStatus() methods set and retrieves  the
+response  status  code  (0000,0900)  from  the message command
+reponse set.
+
+· Priority
+The  getPriority()  methode  returns  the method retrieves the
+priority   number  from  the  command  request  set  attribute
+(0000,0700).
+
+· Presentation context ID
+The  getPresentationContextID()  method  retrieves  the  DICOM
+Presentation Context ID assigned to this context's service for
+the current association.
+
+
+
+MANIPULATION OF ATTRIBUTES
+--------------------------
+The different attributes of DICOM data elements are internally
+stored  in  the  DicomElement  class.  The  DicomElement class
+contains  a  (group, element)  pair  and  the  values  of  the
+attribute  stored. The Java type that represents the values of
+an  attribute depends on the DICOM type (Value Representation)
+defined for that specific attribute. The following table shows
+the  mapping  between  a DICOM type and its corresponding Java
+type.
+
+----------------+------------------------------------
+DataType        |	May be used to set attributes
+of value        |	with these VRs
+----------------+------------------------------------
+ int            |	SL,UL, US, SS, IS
+                |
+ double         |   FL,FD
+                |               
+                |	AE, AS, AT, CS, DS,
+ String         |	LO, LT, PN, SH, SS,
+                |	ST, UI, UN, UT, DT,
+                |	DA, TM, AT
+                |
+ byte[]         |	OB,OW,OF
+                |
+Sequence        |	SQ,OB,OW
+----------------+-------------------------------------
+
+· int 
+     DicomElement(int group, int element,String vr, int value) 
+     DicomElement(int group, int element,String vr, int[] value) 
+     getValueAsInt(int index)
+     getValueAsInt()
+
+
+· double
+     DicomElement(int group, int element,String vr, int double) 
+     DicomElement(int group, int element,String vr, int[] double) 
+     getValueAsDouble(int index)
+     getValueAsDouble()
+
+
+· String 
+     DicomElement(int group, int element,String vr,String value) 
+     DicomElement(int group, int element,String vr,String[] value)
+     getValueAsString(int index)
+     getValueAsString()
+
+
+· byte[]
+     DicomElement(int group, int element, String vr, byte[] value) 
+     getValue()
+
+
+· Sequence
+     DicomElement(int group, int element,String vr, DicomSequence sequence)
+     getSequence()
+
+
+
+Data Sets and dicom groups
+--------------------------
+In JDCM all DICOM data sets are represented by DicomSet class.
+This class is a  subclass  of java.util.Vector. Basically this
+is a container of DICOM Groups (DicomGroup).
+Dicom  Groups  may  be retrieved or added to an data Set using
+the getGroup() or setGroup()  methods of DicomSet class. Dicom
+Elements  may  be  retrieved or added to an data set using the
+getElement() or  setElement()  methods  of DicomSet class (see
+API).
+
+
+      // Constructing Data Sets
+      DicomSet dicomSet = new DicomSet();
+      dicomSet.setElement(new DicomElement(0x0008,0x0052,"CS","PATIENT"));
+      dicomSet.setElement(new DicomElement(0x0010,0x0010,"PN","*"));
+      dicomSet.setElement(new DicomElement(0x0010,0x0020,"LO","*"));
+      dicomSet.setElement(new DicomElement(0x0010,0x0040,"CS","*"));
+      
+      
+For users who want to manipulate groups there are a DicomGroup
+class. A group is  a subclass of java.util.Vector. It is a set
+of  (DicomElement)  which have the same group number  in their
+(group, element) pair. Dicom Elements  may  be retrieved,added
+or  removed  from  group  using the getElement(), setElement()
+removeElement() methods (see API).
+		
+		
+
+Sequences of Items
+------------------
+The  DICOM Value Representation SQ is used to indicate a DICOM
+attribute  that  contains a value that is a sequence of items.
+Each  item  in  the sequence  is an data set. Each of the data 
+sets can  also  contain attributes that have a VR of SQ.
+
+
+     DicomSet dicomSet1 = ...;
+     DicomSet dicomSet2 = ...;
+     DicomSet dicomSet3 = ...;
+
+     Vector vds = new Vector();
+     vds.add(dicomSet1); 
+     vds.add(dicomSet2);
+     vds.add(dicomSet3);
+	
+	 // if undefined is true length of sequence is undefined and 
+	 // Sequence Delimitation Item is added.
+     boolean undefined = true;
+     DicomSequence dicomSequence = new DicomSequence(vds,undefined);
+     DicomElement dicomElement = new DicomElement(0x0040,0xa043,"SQ",dicomSequence);
+
+
+
+Encapsulated Pixel Data
+-----------------------
+The  DicomSequence  class  handle  the  sequence of pixel Data
+Element (0x7FE0,0x0010)in encapsulated format.
+
+     byte[] array1 = ...;
+     byte[] array2 = ...;
+     byte[] array3 = ...;
+
+     Vector vds = new Vector();
+     vds.add(array1); 
+     vds.add(array2);
+     vds.add(array3);
+     DicomSequence dicomSequence = new DicomSequence(vds);
+     DicomElement dicomElement = new DicomElement(0x7fe0,0x0010,"OB",dicomSequence);
+
+
+
+DICOM FILES
+-----------
+
+DicomFile object
+ ___________
+|           |
+| Meta File |
+|___________|
+|           |
+|  Data     |
+|  Set      |
+|           |
+|           |
+|___________|
+
+
+DICOM media files are encapsulated in the DicomFile class. The
+DicomFile  class  contains  a  special  file  meta information
+getMetaFile() and a data set getDicomSet().
+
+Creating dicom Files
+--------------------
+There  are  three options available to construct new instances
+of  the  DicomFile  class.   Constructs  an  DicomFile  object
+associated with a specified Dicom file system fileName. 
+
+     DicomFile dicomFile = new DicomFile("C:/dcmFile.dcm"); 
+
+Constructs  an  DicomFile  object  associated with a specified
+File object java class.
+
+     File file = new File("C:/dcmFile.dcm");
+     DicomFile dicomFile = new DicomFile(file); 
+     
+     
+Constructs  an  DicomFile  object, using the provided dicomSet
+for the data set.
+
+     DicomSet dicomSet = ...;
+     DicomFile dicomFile = new DicomFile(dicomSet,StaticProperties.TS_LITTLE_ENDIAN_EXPLICIT);
+     
+
+
+Working with the contained file meta information
+------------------------------------------------
+The  File Meta Information encapsulated in the DicomFile class
+contains  identifying  information  about  the  data  set also
+encapsulated in a DICOM file. The meta information consists of
+a  fixed-length 128-byte file Preamble, a DICOM Prefix (DICM),
+followed by several DICOM attributes providing  the properties
+of the  encapsulated data set. The contents of this object are
+maintained  automatically  by JDCM, although the getMetaFile()
+method  of  the  DicomFile  class  returns  a reference to its
+contained  DicomGroup  object. 
+
+
+     //Constructing a DicomFile Instance
+     DicomFile dicomFile = new DicomFile("C:/dicomFile.dcm");
+
+     // Get the file meta info attribute set
+     DicomGroup dicomGroup = dicomFile.getMetaFile();
+
+     DicomElement dicomElement = null;
+     for (Enumeration e = dicomGroup.elements() ; e.hasMoreElements() ;) {
+          dicomElement = (DicomElement)e.nextElement();
+          System.out.println(dicomElement);
+     }
+
+
+The  data  set  (DicomSet) encapsulated in the DicomFile class
+contains the DICOM information object associated with the file.
+You  can retrieve a reference to the contained DicomSet object
+with  the  getDicomSet()  method.  With the getDicomElements()
+method  of DicomSet class it is possible to get an enumeration
+of all attributes contained in a DicomSet object. 
+
+
+     // Get the data set encapsulated in the DicomFile
+     DicomSet dicomSet = dicomFile.getDicomSet();
+
+     DicomElement dicomElement = null;
+     for (Enumeration e = dicomSet.getDicomElements(); e.hasMoreElements() ;) {
+          dicomElement = (DicomElement)e.nextElement();
+          System.out.println(dicomElement);
+     }
+
+
+
+Writing DICOM Files
+--------------------------
+When  you  have a DicomFile  object you can write a DICOM file
+stream by using two DicomFile write() methodes.
+
+     DicomFile.write(String fileName);
+     DicomFile.write(String fileName,String syntaxTransfer,boolean anonyme);
+
+
+The  next example reads a dataset from a file and writes it to
+another anonymous file using a specific transfer syntax.
+
+
+     DicomFile dicomFile = new DicomFile("C:/DicomFile.dcm");
+     dicomFile.write("D:/Anoymous.dcm","1.2.840.10008.1.2.1",true); 
+
+
+
+Dictionary
+----------
+JDCM    package    load    DICOM    data    dictionary    from 
+jdcm/dictionary.properties  in jdcm.zip file.  You  can extend
+the default dictionary  with  your  private  dictionary  using
+setPrivateDictionary() methode in StaticPorperties class.
+
+
+     StaticProperties.setPrivateDictionary("private.dic"); 
+
+
+Private dictionary sample:
+
+     0019,0013=CRImageIPParamsRight,ST,1
+     0029,0050=SceneText,LT,1
+     00E1,0040=OffsetFromCTMRImages,SH,1
+     0019,002f=TriggerFrequency,DS,1
+
+
+
+
+Library Constants
+-----------------
+Setting/getting properties in StaticProperties class. 
+
+
+AET                                               AETitle (default: JDCM) 
+IMPLEMENTATION_CLASS                              Implementation Class UID
+IMPLEMENTATION_VERSION                            Implementation version
+VERBOSE                                           VERBOSE (default false) 
+MAXIMUN_LENGTH                                    Maximun Length Receive (default: 16384)
+ORG_ROOT                                          Organsation root used:change it (default: 1.2.68.0.1.3.0)
+
+TS_LITTLE_ENDIAN_IMPLICIT                          1.2.840.10008.1.2
+TS_LITTLE_ENDIAN_EXPLICIT                          1.2.840.10008.1.2.1
+TS_BIG_ENDIAN_EXPLICIT                             1.2.840.10008.1.2.2
+TS_LITTLE_ENDIAN_EXPLICIT_DEFLATED                 1.2.840.10008.1.2.1.99
+
+TS_JPEG_PROCESS_1                                  1.2.840.10008.1.2.4.50
+TS_JPEG_PROCESS_2_4                                1.2.840.10008.1.2.4.51
+TS_JPEG_PROCESS_14                                 1.2.840.10008.1.2.4.57
+TS_JPEG_LOSSLESS                                   1.2.840.10008.1.2.4.70
+
+TS_JPEG_LS_LOSSLESS                                1.2.840.10008.1.2.4.80
+TS_JPEG_LS_LOSSY                                   1.2.840.10008.1.2.4.81
+TS_JPEG_2000_LOSSLESS                              1.2.840.10008.1.2.4.90
+TS_JPEG_2000                                       1.2.840.10008.1.2.4.91
+TS_RLE_LOSSLESS                                    1.2.840.10008.1.2.5
+
+
+InformationModelFINDGeneralPurposeWorklist
+InformationModelFINDModalityWorklist
+InformationModelFINDPatientRootQueryRetrieve
+InformationModelFINDPatientStudyOnlyQueryRetrieve
+InformationModelFINDStudyRootQueryRetrieve
+InformationModelGETPatientRootQueryRetrieve
+InformationModelGETPatientStudyOnlyQueryRetrieve
+InformationModelGETStudyRootQueryRetrieve
+InformationModelMOVEPatientRootQueryRetrieve
+InformationModelMOVEPatientStudyOnlyQueryRetrieve
+InformationModelMOVEStudyRootQueryRetrieve
+VerificationSOPclass
+
+
+
+
+If you  have  any questions, problems contact us:
+gigioBB@yahoo.com
+
+Copyright© 2001-2004, JDCM.
+10 july 2004

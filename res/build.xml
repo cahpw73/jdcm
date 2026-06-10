@@ -1,0 +1,34 @@
+<project name="buildApps" default="buildApps" basedir=".">
+
+<target name="buildApps" >
+
+	<!-- DATA -->
+	<ant dir="appdata/dcm2xml/" antfile="build.xml" target="dist"/>
+	<ant dir="appdata/dcmconv/" antfile="build.xml" target="dist"/>
+	<ant dir="appdata/dcmgpdir/" antfile="build.xml" target="dist"/>
+	<ant dir="appdata/xml2dcm/" antfile="build.xml" target="dist"/>
+
+	<!-- IMG -->
+	<ant dir="appimg/imageio/" antfile="build.xml" target="dist"/>	
+	<ant dir="appimg/dcm2img/" antfile="build.xml" target="dist"/>	
+	<ant dir="appimg/img2dcm/" antfile="build.xml" target="dist"/>	
+	
+	<!-- NET -->
+	<ant dir="appnet/bridge/" antfile="build.xml" target="dist"/>	
+	<ant dir="appnet/findscu/" antfile="build.xml" target="dist"/>	
+	<ant dir="appnet/getscu/" antfile="build.xml" target="dist"/>	
+	<ant dir="appnet/imgServer/" antfile="build.xml" target="dist"/>	
+	<ant dir="appnet/movescu/" antfile="build.xml" target="dist"/>	
+	<ant dir="appnet/storescp/" antfile="build.xml" target="dist"/>	
+	<ant dir="appnet/storescu/" antfile="build.xml" target="dist"/>
+	<ant dir="appnet/dcmwlm/" antfile="build.xml" target="dist"/>
+	<ant dir="appnet/printscu/" antfile="build.xml" target="dist"/>
+
+	<!-- SECURITY -->
+	<ant dir="appsecurity/bridge/" antfile="build.xml" target="dist"/>	
+	<ant dir="appsecurity/storescp/" antfile="build.xml" target="dist"/>	
+	<ant dir="appsecurity/storescu/" antfile="build.xml" target="dist"/>	
+</target>
+
+
+</project>

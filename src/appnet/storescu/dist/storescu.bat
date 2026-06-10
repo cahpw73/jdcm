@@ -1,0 +1,1 @@
+java -cp storescu.jar;../../jdcm.jar StoreSCU %1 %2 %3 %4 %5 %6 %7

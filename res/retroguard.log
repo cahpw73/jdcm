@@ -1,0 +1,1117 @@
+# If this log is to be used for incremental obfuscation / patch generation, 
+# add any '.class', '.method', '.field' and '.attribute' restrictions here:
+
+
+#-DO-NOT-EDIT-BELOW-THIS-LINE------------------DO-NOT-EDIT-BELOW-THIS-LINE--
+#
+# RetroGuard v2.2.0, by Retrologic Systems - www.retrologic.com
+#
+# Logfile created on Mon Mar 16 00:47:55 EDT 2009
+#
+# Jar file to be obfuscated:           jdcm-tmp.jar
+# Target Jar file for obfuscated code: jdcm.jar
+# RetroGuard Script file used:         script.rgs
+#
+#
+# Memory in use after class data structure built: 1475256 bytes
+# Total memory available                        : 5177344 bytes
+#
+#
+# Obfuscated name overloading frequency:
+#  'a'   	used 158 times	(30%)
+#  'if'   	used 87 times	(16%)
+#  'do'   	used 41 times	(7%)
+#  'for'   	used 33 times	(6%)
+#  'int'   	used 25 times	(4%)
+#  'new'   	used 18 times	(3%)
+#  'try'   	used 17 times	(3%)
+#  'byte'   	used 12 times	(2%)
+#  'case'   	used 9 times	(1%)
+#  'char'   	used 7 times	(1%)
+#  Other names (each used in <1% of mappings) used a total of 113 times (27%)
+#
+#
+# Names reserved from obfuscation:
+#
+.class jdcm/N_Create
+.method jdcm/N_Create/readRPS ()Ljdcm/DicomSet;
+.method jdcm/N_Create/readRQ ()Ljdcm/DicomSet;
+.method jdcm/N_Create/setAffectedSOPInstanceUID (Ljava/lang/String;)V
+.method jdcm/N_Create/writeRPS (Ljdcm/DicomSet;)V
+.method jdcm/N_Create/getAffectedSOPInstanceUID ()Ljava/lang/String;
+.method jdcm/N_Create/writeRQ (Ljdcm/DicomSet;)V
+.method jdcm/N_Create/toString ()Ljava/lang/String;
+.class jdcm/DimseService
+.field jdcm/DimseService/PRIORITY_MEDIUM I
+.field jdcm/DimseService/STATUS_PENDING I
+.field jdcm/DimseService/STATUS_FAILED I
+.field jdcm/DimseService/PRIORITY_HIGH I
+.field jdcm/DimseService/PRIORITY_LOW I
+.field jdcm/DimseService/STATUS_SUCCESS I
+.method jdcm/DimseService/getPresContextID ()I
+.method jdcm/DimseService/setAffectedSOPClassUID (Ljava/lang/String;)V
+.method jdcm/DimseService/setMessageIDBeingRespondedTo (I)V
+.method jdcm/DimseService/setMessageID (I)V
+.method jdcm/DimseService/getMessageIDBeingRespondedTo ()I
+.method jdcm/DimseService/getDicomSet ()Ljdcm/DicomSet;
+.method jdcm/DimseService/getCommandRQ ()Ljdcm/DicomGroup;
+.method jdcm/DimseService/getMessageID ()I
+.method jdcm/DimseService/toString ()Ljava/lang/String;
+.method jdcm/DimseService/setPresContextID (I)V
+.method jdcm/DimseService/getAffectedSOPClassUID ()Ljava/lang/String;
+.method jdcm/DimseService/setTransferSyntaxUID (Ljava/lang/String;)V
+.method jdcm/DimseService/getTransferSyntaxUID ()Ljava/lang/String;
+.method jdcm/DimseService/setPriority (I)V
+.method jdcm/DimseService/writeCancelRQ ()V
+.method jdcm/DimseService/getStatus ()I
+.method jdcm/DimseService/getCommandField ()I
+.method jdcm/DimseService/getPriority ()I
+.method jdcm/DimseService/getCommandRPS ()Ljdcm/DicomGroup;
+.method jdcm/DimseService/setStatus (I)V
+.class jdcm/DicomElement
+.method jdcm/DicomElement/getValueAsDouble ()D
+.method jdcm/DicomElement/getGroup ()I
+.method jdcm/DicomElement/getVR ()Ljava/lang/String;
+.method jdcm/DicomElement/getValueAsString ()Ljava/lang/String;
+.method jdcm/DicomElement/getValueAsInt ()I
+.method jdcm/DicomElement/getVM ()I
+.method jdcm/DicomElement/toString ()Ljava/lang/String;
+.method jdcm/DicomElement/getValueAsString (I)Ljava/lang/String;
+.method jdcm/DicomElement/getValueAsInt (I)I
+.method jdcm/DicomElement/getValueAsDouble (I)D
+.method jdcm/DicomElement/getSequence ()Ljdcm/DicomSequence;
+.method jdcm/DicomElement/getValue ()[B
+.method jdcm/DicomElement/getElement ()I
+.class jdcm/DicomFile
+.field jdcm/DicomFile/dicomSet Ljdcm/DicomSet;
+.field jdcm/DicomFile/metaFile Ljdcm/DicomGroup;
+.method jdcm/DicomFile/getTransferSyntaxUID ()Ljava/lang/String;
+.method jdcm/DicomFile/setTransferSyntaxUID (Ljava/lang/String;)V
+.method jdcm/DicomFile/getAffectedSOPClassUID ()Ljava/lang/String;
+.method jdcm/DicomFile/getAffectedSOPInstanceUID ()Ljava/lang/String;
+.method jdcm/DicomFile/getMetaFile ()Ljdcm/DicomGroup;
+.method jdcm/DicomFile/write (Ljava/lang/String;)V
+.method jdcm/DicomFile/toString ()Ljava/lang/String;
+.method jdcm/DicomFile/getDicomSet ()Ljdcm/DicomSet;
+.method jdcm/DicomFile/setAffectedSOPInstanceUID (Ljava/lang/String;)V
+.method jdcm/DicomFile/setAffectedSOPClassUID (Ljava/lang/String;)V
+.class jdcm/C_Find
+.method jdcm/C_Find/readRPS ()Ljdcm/DicomSet;
+.method jdcm/C_Find/readRQ ()Ljdcm/DicomSet;
+.method jdcm/C_Find/writeRPS (Ljdcm/DicomSet;)V
+.method jdcm/C_Find/writeRQ (Ljdcm/DicomSet;)V
+.method jdcm/C_Find/toString ()Ljava/lang/String;
+.class jdcm/DicomSet
+.method jdcm/DicomSet/getDicomElements ()Ljava/util/Iterator;
+.method jdcm/DicomSet/getElement (II)Ljdcm/DicomElement;
+.method jdcm/DicomSet/clear ()V
+.method jdcm/DicomSet/removeElement (II)Ljdcm/DicomElement;
+.method jdcm/DicomSet/getLength (Ljava/lang/String;)I
+.method jdcm/DicomSet/getGroup (I)Ljdcm/DicomGroup;
+.method jdcm/DicomSet/setElement (Ljdcm/DicomElement;)V
+.method jdcm/DicomSet/setGroup (Ljdcm/DicomGroup;)V
+.method jdcm/DicomSet/getDicomGroups ()Ljava/util/Iterator;
+.method jdcm/DicomSet/toString ()Ljava/lang/String;
+.class jdcm/A_Associate
+.field jdcm/A_Associate/REJECTED_TRANSIENT I
+.field jdcm/A_Associate/ROLE_SCU Ljava/lang/String;
+.field jdcm/A_Associate/ROLE_SCP Ljava/lang/String;
+.field jdcm/A_Associate/REJECTED_PERMANENT I
+.field jdcm/A_Associate/ROLE_BOTH Ljava/lang/String;
+.field jdcm/A_Associate/ASSOCIATION_REJECTED I
+.method jdcm/A_Associate/getCallingEntity ()Ljava/lang/String;
+.method jdcm/A_Associate/getAcceptedRoleSelection ()Ljava/util/HashMap;
+.method jdcm/A_Associate/getCalledImplementationClassUID ()Ljava/lang/String;
+.method jdcm/A_Associate/getCallingImplementationClassUID ()Ljava/lang/String;
+.method jdcm/A_Associate/readRQ ()V
+.method jdcm/A_Associate/reject (II)V
+.method jdcm/A_Associate/readRPS ()I
+.method jdcm/A_Associate/setCallingEntity (Ljava/lang/String;)V
+.method jdcm/A_Associate/writeRPS ()V
+.method jdcm/A_Associate/getCalledEntity ()Ljava/lang/String;
+.method jdcm/A_Associate/getCallingImplementationVersion ()Ljava/lang/String;
+.method jdcm/A_Associate/close ()V
+.method jdcm/A_Associate/setCalledEntity (Ljava/lang/String;)V
+.method jdcm/A_Associate/getCalledImplementationVersion ()Ljava/lang/String;
+.method jdcm/A_Associate/getPresentationContextID (Ljava/lang/String;)I
+.method jdcm/A_Associate/toString ()Ljava/lang/String;
+.method jdcm/A_Associate/getAcceptedPresContext ()Ljava/util/HashMap;
+.method jdcm/A_Associate/getCallingMaximunLength ()Ljava/lang/String;
+.method jdcm/A_Associate/writeRQ ()V
+.method jdcm/A_Associate/getCalledMaximunLength ()Ljava/lang/String;
+.class jdcm/N_Get
+.method jdcm/N_Get/setRequestedSOPInstanceUID (Ljava/lang/String;)V
+.method jdcm/N_Get/setAttributeList ([Ljava/lang/String;)V
+.method jdcm/N_Get/setRequestedSOPClassUID (Ljava/lang/String;)V
+.method jdcm/N_Get/writeRPS (Ljdcm/DicomSet;)V
+.method jdcm/N_Get/readRQ ()Ljdcm/DicomSet;
+.method jdcm/N_Get/writeRQ (Ljdcm/DicomSet;)V
+.method jdcm/N_Get/getAffectedSOPInstanceUID ()Ljava/lang/String;
+.method jdcm/N_Get/getRequestedSOPClassUID ()Ljava/lang/String;
+.method jdcm/N_Get/readRPS ()Ljdcm/DicomSet;
+.method jdcm/N_Get/getAttributeList ()[Ljava/lang/String;
+.method jdcm/N_Get/getRequestedSOPInstanceUID ()Ljava/lang/String;
+.method jdcm/N_Get/toString ()Ljava/lang/String;
+.method jdcm/N_Get/setAffectedSOPInstanceUID (Ljava/lang/String;)V
+.class jdcm/C_Get
+.method jdcm/C_Get/setSubOpRemaining (I)V
+.method jdcm/C_Get/setSubOpWarnings (I)V
+.method jdcm/C_Get/getSubOpCompletedSuccessfully ()I
+.method jdcm/C_Get/getSubOpWarnings ()I
+.method jdcm/C_Get/setSubOpFailed (I)V
+.method jdcm/C_Get/writeRPS (Ljdcm/DicomSet;)V
+.method jdcm/C_Get/readRQ ()Ljdcm/DicomSet;
+.method jdcm/C_Get/writeRQ (Ljdcm/DicomSet;)V
+.method jdcm/C_Get/readRPS ()Ljdcm/DicomSet;
+.method jdcm/C_Get/toString ()Ljava/lang/String;
+.method jdcm/C_Get/getSubOpRemaining ()I
+.method jdcm/C_Get/setSubOpCompletedSuccessfully (I)V
+.method jdcm/C_Get/getSubOpFailed ()I
+.class jdcm/DicomGroup
+.method jdcm/DicomGroup/getDicomElements ()Ljava/util/Iterator;
+.method jdcm/DicomGroup/setLength (Ljava/lang/String;)I
+.method jdcm/DicomGroup/getLength (Ljava/lang/String;)I
+.method jdcm/DicomGroup/getElement (I)Ljdcm/DicomElement;
+.method jdcm/DicomGroup/setElement (Ljdcm/DicomElement;)V
+.method jdcm/DicomGroup/toString ()Ljava/lang/String;
+.method jdcm/DicomGroup/getGroup ()I
+.class jdcm/C_Echo
+.method jdcm/C_Echo/readRPS ()Ljdcm/DicomSet;
+.method jdcm/C_Echo/readRQ ()Ljdcm/DicomSet;
+.method jdcm/C_Echo/writeRPS (Ljdcm/DicomSet;)V
+.method jdcm/C_Echo/writeRQ (Ljdcm/DicomSet;)V
+.method jdcm/C_Echo/toString ()Ljava/lang/String;
+.class jdcm/DicomSequence
+.method jdcm/DicomSequence/addDicomSet (Ljdcm/DicomSet;)V
+.method jdcm/DicomSequence/iterator ()Ljava/util/Iterator;
+.method jdcm/DicomSequence/addFragment ([B)V
+.method jdcm/DicomSequence/size ()I
+.method jdcm/DicomSequence/toString ()Ljava/lang/String;
+.method jdcm/DicomSequence/getFragment (I)[B
+.method jdcm/DicomSequence/getDicomSet (I)Ljdcm/DicomSet;
+.class jdcm/A_Abort
+.method jdcm/A_Abort/setSource (I)V
+.method jdcm/A_Abort/readRQ ()V
+.method jdcm/A_Abort/getSource ()I
+.method jdcm/A_Abort/setReason (I)V
+.method jdcm/A_Abort/getReason ()I
+.method jdcm/A_Abort/writeRQ ()V
+.method jdcm/A_Abort/toString ()Ljava/lang/String;
+.class jdcm/N_Delete
+.method jdcm/N_Delete/setRequestedSOPInstanceUID (Ljava/lang/String;)V
+.method jdcm/N_Delete/setRequestedSOPClassUID (Ljava/lang/String;)V
+.method jdcm/N_Delete/writeRPS (Ljdcm/DicomSet;)V
+.method jdcm/N_Delete/readRQ ()Ljdcm/DicomSet;
+.method jdcm/N_Delete/writeRQ (Ljdcm/DicomSet;)V
+.method jdcm/N_Delete/getAffectedSOPInstanceUID ()Ljava/lang/String;
+.method jdcm/N_Delete/getRequestedSOPClassUID ()Ljava/lang/String;
+.method jdcm/N_Delete/readRPS ()Ljdcm/DicomSet;
+.method jdcm/N_Delete/getRequestedSOPInstanceUID ()Ljava/lang/String;
+.method jdcm/N_Delete/toString ()Ljava/lang/String;
+.method jdcm/N_Delete/setAffectedSOPInstanceUID (Ljava/lang/String;)V
+.class jdcm/A_Release
+.method jdcm/A_Release/readRQ ()V
+.method jdcm/A_Release/readRPS ()V
+.method jdcm/A_Release/writeRQ ()V
+.method jdcm/A_Release/writeRPS ()V
+.method jdcm/A_Release/toString ()Ljava/lang/String;
+.class jdcm/DCMServer
+.method jdcm/DCMServer/N_Delete (Ljdcm/N_Delete;)V
+.method jdcm/DCMServer/A_Release (Ljdcm/A_Release;)V
+.method jdcm/DCMServer/N_Action (Ljdcm/N_Action;)V
+.method jdcm/DCMServer/N_Set (Ljdcm/N_Set;)V
+.method jdcm/DCMServer/C_Get (Ljdcm/C_Get;)V
+.method jdcm/DCMServer/N_Get (Ljdcm/N_Get;)V
+.method jdcm/DCMServer/N_Create (Ljdcm/N_Create;)V
+.method jdcm/DCMServer/A_Abort (Ljdcm/A_Abort;)V
+.method jdcm/DCMServer/C_Find (Ljdcm/C_Find;)V
+.method jdcm/DCMServer/C_Move (Ljdcm/C_Move;)V
+.method jdcm/DCMServer/C_Echo (Ljdcm/C_Echo;)V
+.method jdcm/DCMServer/C_Store (Ljdcm/C_Store;)V
+.method jdcm/DCMServer/A_Associate (Ljdcm/A_Associate;)V
+.method jdcm/DCMServer/run ()V
+.method jdcm/DCMServer/C_Cancel (Ljdcm/DimseService;)V
+.method jdcm/DCMServer/N_Event_Report (Ljdcm/N_Event_Report;)V
+.class jdcm/N_Event_Report
+.method jdcm/N_Event_Report/setEventTypeID (I)V
+.method jdcm/N_Event_Report/writeRPS (Ljdcm/DicomSet;)V
+.method jdcm/N_Event_Report/getEventTypeID ()I
+.method jdcm/N_Event_Report/readRQ ()Ljdcm/DicomSet;
+.method jdcm/N_Event_Report/writeRQ (Ljdcm/DicomSet;)V
+.method jdcm/N_Event_Report/getAffectedSOPInstanceUID ()Ljava/lang/String;
+.method jdcm/N_Event_Report/readRPS ()Ljdcm/DicomSet;
+.method jdcm/N_Event_Report/toString ()Ljava/lang/String;
+.method jdcm/N_Event_Report/setAffectedSOPInstanceUID (Ljava/lang/String;)V
+.class jdcm/C_Move
+.method jdcm/C_Move/setSubOpRemaining (I)V
+.method jdcm/C_Move/setSubOpWarnings (I)V
+.method jdcm/C_Move/getCstoreSubOp ()Ljava/lang/String;
+.method jdcm/C_Move/getSubOpCompletedSuccessfully ()I
+.method jdcm/C_Move/getSubOpWarnings ()I
+.method jdcm/C_Move/writeRPS (Ljdcm/DicomSet;)V
+.method jdcm/C_Move/setCstoreSubOp (Ljava/lang/String;)V
+.method jdcm/C_Move/setSubOpFailed (I)V
+.method jdcm/C_Move/readRQ ()Ljdcm/DicomSet;
+.method jdcm/C_Move/writeRQ (Ljdcm/DicomSet;)V
+.method jdcm/C_Move/readRPS ()Ljdcm/DicomSet;
+.method jdcm/C_Move/toString ()Ljava/lang/String;
+.method jdcm/C_Move/getSubOpRemaining ()I
+.method jdcm/C_Move/setSubOpCompletedSuccessfully (I)V
+.method jdcm/C_Move/getSubOpFailed ()I
+.class jdcm/N_Set
+.method jdcm/N_Set/setRequestedSOPInstanceUID (Ljava/lang/String;)V
+.method jdcm/N_Set/setRequestedSOPClassUID (Ljava/lang/String;)V
+.method jdcm/N_Set/writeRPS (Ljdcm/DicomSet;)V
+.method jdcm/N_Set/readRQ ()Ljdcm/DicomSet;
+.method jdcm/N_Set/writeRQ (Ljdcm/DicomSet;)V
+.method jdcm/N_Set/getAffectedSOPInstanceUID ()Ljava/lang/String;
+.method jdcm/N_Set/getRequestedSOPClassUID ()Ljava/lang/String;
+.method jdcm/N_Set/readRPS ()Ljdcm/DicomSet;
+.method jdcm/N_Set/getRequestedSOPInstanceUID ()Ljava/lang/String;
+.method jdcm/N_Set/toString ()Ljava/lang/String;
+.method jdcm/N_Set/setAffectedSOPInstanceUID (Ljava/lang/String;)V
+.class jdcm/N_Action
+.method jdcm/N_Action/setRequestedSOPInstanceUID (Ljava/lang/String;)V
+.method jdcm/N_Action/setRequestedSOPClassUID (Ljava/lang/String;)V
+.method jdcm/N_Action/writeRPS (Ljdcm/DicomSet;)V
+.method jdcm/N_Action/readRQ ()Ljdcm/DicomSet;
+.method jdcm/N_Action/writeRQ (Ljdcm/DicomSet;)V
+.method jdcm/N_Action/getAffectedSOPInstanceUID ()Ljava/lang/String;
+.method jdcm/N_Action/getRequestedSOPClassUID ()Ljava/lang/String;
+.method jdcm/N_Action/readRPS ()Ljdcm/DicomSet;
+.method jdcm/N_Action/setActionTypeID (I)V
+.method jdcm/N_Action/getRequestedSOPInstanceUID ()Ljava/lang/String;
+.method jdcm/N_Action/toString ()Ljava/lang/String;
+.method jdcm/N_Action/getActionTypeID ()I
+.method jdcm/N_Action/setAffectedSOPInstanceUID (Ljava/lang/String;)V
+.class jdcm/StaticProperties
+.field jdcm/StaticProperties/MAXIMUN_LENGTH I
+.field jdcm/StaticProperties/SOPClass_PatientStudyOnlyQueryRetrieveInformationModelMOVE Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_SegmentationStorage Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_BreastImagingRelevantPatientInformationQuery Ljava/lang/String;
+.field jdcm/StaticProperties/TS_JPIP_REFERENCED_DEFLATE Ljava/lang/String;
+.field jdcm/StaticProperties/TS_JPIP_REFERENCED Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_Verification Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_MammographyCADSR Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_OphthalmicPhotography16BitImageStorage Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_RealWorldValueMappingStorage Ljava/lang/String;
+.field jdcm/StaticProperties/TS_JPEG_2000_LOSSLESS Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_DigitalMammographyXRayImageStorageForPresentation Ljava/lang/String;
+.field jdcm/StaticProperties/AET Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_PresentationLUT Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_VideoEndoscopicImageStorage Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_RTTreatmentSummaryRecordStorage Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_MRSpectroscopyStorage Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_StandaloneCurveStorage Ljava/lang/String;
+.field jdcm/StaticProperties/TS_BIG_ENDIAN_EXPLICIT Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_DetachedInterpretationManagement Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_PatientRootQueryRetrieveInformationModelFIND Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_StudyRootQueryRetrieveInformationModelGET Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_XRayRadiofluoroscopicImageStorage Ljava/lang/String;
+.field jdcm/StaticProperties/SOPInstance_StorageCommitmentPushModel Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_EncapsulatedPDFStorage Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_StorageCommitmentPushModel Ljava/lang/String;
+.field jdcm/StaticProperties/MetaSOPClass_DetachedPatientManagement Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_StandaloneOverlayStorage Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_PatientStudyOnlyQueryRetrieveInformationModelFIND Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_StudyRootQueryRetrieveInformationModelMOVE Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_MultiframeGrayscaleByteSecondaryCaptureImageStorage Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_PseudoColorSoftcopyPresentationStateStorage Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_GrayscaleSoftcopyPresentationStateStorage Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_GeneralECGWaveformStorage Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_BasicAnnotationBox Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_BasicPrintImageOverlayBox Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_HardcopyGrayscaleImageStorage Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_EnhancedMRImageStorage Ljava/lang/String;
+.field jdcm/StaticProperties/TS_JPEG_PROCESS_14 Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_DeformableSpatialRegistration Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_ModalityWorklistInformationModelFIND Ljava/lang/String;
+.field jdcm/StaticProperties/MetaSOPClass_GeneralPurposeWorklistInformationModelFIND Ljava/lang/String;
+.field jdcm/StaticProperties/TS_JPEG_LS_LOSSY Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_VideoMicroscopicImageStorage Ljava/lang/String;
+.field jdcm/StaticProperties/MetaSOPClass_DetachedStudyManagement Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_RTImageStorage Ljava/lang/String;
+.field jdcm/StaticProperties/TS_JPEG_PROCESS_2_4 Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_InstanceAvailabilityNotification Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_ModalityPerformedProcedureStep Ljava/lang/String;
+.field jdcm/StaticProperties/TS_LITTLE_ENDIAN_IMPLICIT Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_PatientRootQueryRetrieveInformationModelGET Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_OphthalmicPhotography8BitImageStorage Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_PositronEmissionTomographyImageStorage Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_UltrasoundImageStorage Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_MultiframeGrayscaleWordSecondaryCaptureImageStorage Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_RawDataStorage Ljava/lang/String;
+.field jdcm/StaticProperties/SOPInstance_PrintQueue Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_RTIonBeamsTreatmentRecordStorage Ljava/lang/String;
+.field jdcm/StaticProperties/ORG_ROOT Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_SpatialRegistrationStorage Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_ColorSoftcopyPresentationStateStorage Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_DetachedResultsManagement Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_BasicStudyContentNotification Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_StudyRootQueryRetrieveInformationModelFIND Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_StereometricRelationshipStorage Ljava/lang/String;
+.field jdcm/StaticProperties/IMPLEMENTATION_VERSION Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_MultiframeSingleBitSecondaryCaptureImageStorage Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_12leadECGWaveformStorage Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_HemodynamicWaveformStorage Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_BasicGrayscaleImageBox Ljava/lang/String;
+.field jdcm/StaticProperties/APPLICATION_CONTEXT Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_ModalityPerformedProcedureStepNotification Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_GeneralPurposeScheduledProcedureStep Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_EnhancedXRFImageStorage Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_XRayAngiographicImageStorage Ljava/lang/String;
+.field jdcm/StaticProperties/MetaSOPClass_PullStoredPrintManagement Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_RTPlanStorage Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_ChestCADSR Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_ProceduralEventLogging Ljava/lang/String;
+.field jdcm/StaticProperties/TS_MPEG2 Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_MediaStorageDirectoryStorage Ljava/lang/String;
+.field jdcm/StaticProperties/MetaSOPClass_BasicGrayscalePrintManagement Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_PullPrintRequest Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_PrintJobSOPClass Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_VLPhotographicImageStorage Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_RTStructureSetStorage Ljava/lang/String;
+.field jdcm/StaticProperties/SOPInstance_Printer Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_SpatialFiducialsStorage Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_RTIonPlanStorage Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_BasicFilmBox Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_DetachedStudyManagement Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_PrintQueueManagement Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_MRImageStorage Ljava/lang/String;
+.field jdcm/StaticProperties/TS_JPEG_PROCESS_1 Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_ComprehensiveSR Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_EnhancedCTImageStorage Ljava/lang/String;
+.field jdcm/StaticProperties/TS_RLE_LOSSLESS Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_VOILUTBox Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_StandalonePETCurveStorage Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_NuclearMedicineImageStorage Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_BasicVoiceAudioWaveformStorage Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_CardiacRelevantPatientInformationQuery Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_BasicFilmSession Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_StudyComponentManagement Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_ProcedureLogStorage Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_VLEndoscopicImageStorage Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_MultiframeTrueColorSecondaryCaptureImageStorage Ljava/lang/String;
+.field jdcm/StaticProperties/TS_RFC_2557_MIME Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_BasicTextSR Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_StandaloneVOILUTStorage Ljava/lang/String;
+.field jdcm/StaticProperties/TS_JPEG_2000 Ljava/lang/String;
+.field jdcm/StaticProperties/MetaSOPClass_BasicColorPrintManagement Ljava/lang/String;
+.field jdcm/StaticProperties/TS_JPEG_2000_MULTI_COMPONENT Ljava/lang/String;
+.field jdcm/StaticProperties/TS_JPEG_2000_MULTI_COMPONENT_LOSSLESS Ljava/lang/String;
+.field jdcm/StaticProperties/MetaSOPClass_DetachedResultsManagement Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_BasicColorImageBox Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_StandaloneModalityLUTStorage Ljava/lang/String;
+.field jdcm/StaticProperties/out Ljava/io/PrintStream;
+.field jdcm/StaticProperties/SOPClass_KeyObjectSelectionDocument Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_GeneralPurposeWorklistInformationModelFIND Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_GeneralRelevantPatientInformationQuery Ljava/lang/String;
+.field jdcm/StaticProperties/SOPInstance_PrinterConfigurationRetrieval Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_BlendingSoftcopyPresentationStateStorage Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_XRayRadiationDoseSR Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_VideoPhotographicImageStorage Ljava/lang/String;
+.field jdcm/StaticProperties/IMPLEMENTATION_CLASS Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_EnhancedXAImageStorage Ljava/lang/String;
+.field jdcm/StaticProperties/TS_LITTLE_ENDIAN_EXPLICIT Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_ModalityPerformedProcedureStepRetrieve Ljava/lang/String;
+.field jdcm/StaticProperties/TS_JPEG_LOSSLESS Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_CardiacElectrophysiologyWaveformStorage Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_UltrasoundMultiframeImageStorage Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_RTBrachyTreatmentRecordStorage Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_SecondaryCaptureImageStorage Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_GeneralPurposePerformedProcedureStep Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_DetachedVisitManagement Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_StoredPrintStorage Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_HardcopyColorImageStorage Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_CTImageStorage Ljava/lang/String;
+.field jdcm/StaticProperties/SOPInstance_ProceduralEventLogging Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_DigitalXRayImageStorageForPresentation Ljava/lang/String;
+.field jdcm/StaticProperties/TS_JPEG_LS_LOSSLESS Ljava/lang/String;
+.field jdcm/StaticProperties/VERBOSE Z
+.field jdcm/StaticProperties/SOPClass_PatientStudyOnlyQueryRetrieveInformationModelGET Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_RTBeamsTreatmentRecordStorage Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_DetachedPatientManagement Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_PrinterConfigurationRetrieval Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_DigitalMammographyXRayImageStorageForProcessing Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_PatientRootQueryRetrieveInformationModelMOVE Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_MediaCreationManagement Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_RTDoseStorage Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_VLMicroscopicImageStorage Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_DigitalIntraoralXRayImageStorageForProcessing Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_EnhancedSR Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_Printer Ljava/lang/String;
+.field jdcm/StaticProperties/TS_LITTLE_ENDIAN_EXPLICIT_DEFLATED Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_ComputedRadiographyImageStorage Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_AmbulatoryECGWaveformStorage Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_VLSlideCoordinatesMicroscopicImageStorage Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_DigitalIntraoralXRayImageStorageForPresentation Ljava/lang/String;
+.field jdcm/StaticProperties/SOPClass_DigitalXRayImageStorageForProcessing Ljava/lang/String;
+.method jdcm/StaticProperties/getDescription (II)Ljava/lang/String;
+.method jdcm/StaticProperties/getUIDDescription (Ljava/lang/String;)Ljava/lang/String;
+.method jdcm/StaticProperties/UIDGenerator ()Ljava/lang/String;
+.method jdcm/StaticProperties/setAssociateConf (Ljava/lang/String;)V
+.method jdcm/StaticProperties/setPrivateDictionary (Ljava/lang/String;)V
+.method jdcm/StaticProperties/getVR (II)Ljava/lang/String;
+.class jdcm/C_Store
+.method jdcm/C_Store/writeFile (Ljava/lang/String;)V
+.method jdcm/C_Store/setMoveOriginatorMessageID (I)V
+.method jdcm/C_Store/getMoveOriginatorAETitle ()Ljava/lang/String;
+.method jdcm/C_Store/writeRPS (Ljdcm/DicomSet;)V
+.method jdcm/C_Store/readRQ ()Ljdcm/DicomSet;
+.method jdcm/C_Store/writeRQ (Ljdcm/DicomSet;)V
+.method jdcm/C_Store/getAffectedSOPInstanceUID ()Ljava/lang/String;
+.method jdcm/C_Store/readRPS ()Ljdcm/DicomSet;
+.method jdcm/C_Store/getMoveOriginatorMessageID ()I
+.method jdcm/C_Store/toString ()Ljava/lang/String;
+.method jdcm/C_Store/setMoveOriginatorAETitle (Ljava/lang/String;)V
+.method jdcm/C_Store/setAffectedSOPInstanceUID (Ljava/lang/String;)V
+#
+#
+# Obfuscated name mappings (some of these may be unchanged due to polymorphism constraints):
+#
+.class_map jdcm/CompressDeflate a
+.method_map jdcm/CompressDeflate/deflate (Ljdcm/DicomSet;)[B a
+.method_map jdcm/CompressDeflate/deflate ([B)[B a
+.method_map jdcm/CompressDeflate/inflate (Ljdcm/DicomSet;Ljdcm/ReadBuffer;)Ljdcm/InputBuffer; a
+.method_map jdcm/CompressDeflate/inflate (Ljdcm/DicomSet;Ljdcm/ReadBuffer;Z)Ljdcm/InputBuffer; a
+.field_map jdcm/N_Create/affectedSOPInstanceUID ab
+.class_map jdcm/RoleSelection b
+.field_map jdcm/RoleSelection/lengthPeer a
+.field_map jdcm/RoleSelection/SOPClassUID if
+.field_map jdcm/RoleSelection/SCURole do
+.field_map jdcm/RoleSelection/length for
+.field_map jdcm/RoleSelection/SCPRole int
+.method_map jdcm/RoleSelection/setSCURole (I)V a
+.method_map jdcm/RoleSelection/setSCPRole (I)V if
+.method_map jdcm/RoleSelection/readRQ (Ljdcm/ReadBuffer;)V a
+.method_map jdcm/RoleSelection/writeRPS (Ljdcm/WriteBuffer;)V a
+.method_map jdcm/RoleSelection/getLength ()I a
+.method_map jdcm/RoleSelection/getSCPRole ()I if
+.method_map jdcm/RoleSelection/getSCURole ()I do
+.method_map jdcm/RoleSelection/toString ()Ljava/lang/String; toString
+.method_map jdcm/RoleSelection/getRole ()Ljava/lang/String; for
+.method_map jdcm/RoleSelection/getSOPClassUID ()Ljava/lang/String; int
+.method_map jdcm/RoleSelection/writeRQ (Ljdcm/WriteBuffer;)V if
+.method_map jdcm/RoleSelection/getLengthPeer ()I new
+.method_map jdcm/RoleSelection/readRPS (Ljdcm/ReadBuffer;)V if
+.class_map jdcm/OperationWindows c
+.field_map jdcm/OperationWindows/maxOpPerformed a
+.field_map jdcm/OperationWindows/maxOpInvoked if
+.method_map jdcm/OperationWindows/getLengthPeer ()I a
+.method_map jdcm/OperationWindows/readRQ (Ljdcm/ReadBuffer;)V a
+.method_map jdcm/OperationWindows/toString ()Ljava/lang/String; toString
+.field_map jdcm/DimseService/N_SET_RPS a
+.field_map jdcm/DimseService/C_ECHO_RPS if
+.field_map jdcm/DimseService/outputBuffer do
+.field_map jdcm/DimseService/C_CANCEL_RQ for
+.field_map jdcm/DimseService/C_STORE_RPS int
+.field_map jdcm/DimseService/C_GET_RQ new
+.field_map jdcm/DimseService/C_MOVE_RQ try
+.field_map jdcm/DimseService/messageIDBeingRespondedTo byte
+.field_map jdcm/DimseService/C_STORE_RQ case
+.field_map jdcm/DimseService/N_DELETE_RPS char
+.field_map jdcm/DimseService/N_SET_RQ else
+.field_map jdcm/DimseService/N_CREATE_RQ goto
+.field_map jdcm/DimseService/C_FIND_RPS long
+.field_map jdcm/DimseService/N_EVENT_REPORT_RQ void
+.field_map jdcm/DimseService/N_ACTION_RPS b
+.field_map jdcm/DimseService/dataSetType c
+.field_map jdcm/DimseService/commandField d
+.field_map jdcm/DimseService/C_GET_RPS e
+.field_map jdcm/DimseService/priority f
+.field_map jdcm/DimseService/N_ACTION_RQ g
+.field_map jdcm/DimseService/N_EVENT_REPORT_RPS h
+.field_map jdcm/DimseService/syntaxTransferUID i
+.field_map jdcm/DimseService/messageID j
+.field_map jdcm/DimseService/msgRPS k
+.field_map jdcm/DimseService/status l
+.field_map jdcm/DimseService/affectedSOPClassUID m
+.field_map jdcm/DimseService/C_MOVE_RPS n
+.field_map jdcm/DimseService/N_DELETE_RQ o
+.field_map jdcm/DimseService/dicomSet p
+.field_map jdcm/DimseService/associate q
+.field_map jdcm/DimseService/C_FIND_RQ r
+.field_map jdcm/DimseService/inputBuffer s
+.field_map jdcm/DimseService/msgRQ t
+.field_map jdcm/DimseService/C_ECHO_RQ u
+.field_map jdcm/DimseService/N_CREATE_RPS v
+.field_map jdcm/DimseService/presContextID w
+.field_map jdcm/DimseService/N_GET_RQ x
+.field_map jdcm/DimseService/N_GET_RPS y
+.method_map jdcm/DimseService/writeRPS (Ljdcm/DicomSet;)V writeRPS
+.method_map jdcm/DimseService/readRQ ()Ljdcm/DicomSet; readRQ
+.method_map jdcm/DimseService/readRPS ()Ljdcm/DicomSet; readRPS
+.method_map jdcm/DimseService/setPresContextID (Ljava/lang/String;)V a
+.method_map jdcm/DimseService/writeRQ (Ljdcm/DicomSet;)V writeRQ
+.field_map jdcm/DicomElement/isNull a
+.field_map jdcm/DicomElement/syntaxTransfer if
+.field_map jdcm/DicomElement/undefined do
+.field_map jdcm/DicomElement/sequence for
+.field_map jdcm/DicomElement/element int
+.field_map jdcm/DicomElement/lengthValue new
+.field_map jdcm/DicomElement/value try
+.field_map jdcm/DicomElement/group byte
+.field_map jdcm/DicomElement/values case
+.field_map jdcm/DicomElement/vr char
+.method_map jdcm/DicomElement/isVRDouble ()Z a
+.method_map jdcm/DicomElement/isVRInt ()Z if
+.method_map jdcm/DicomElement/setLength (Ljava/lang/String;Z)V a
+.method_map jdcm/DicomElement/write (Ljdcm/WriteBuffer;)V a
+.method_map jdcm/DicomElement/getATAsByte ([Ljava/lang/String;)[B a
+.method_map jdcm/DicomElement/setValue ([I)V a
+.method_map jdcm/DicomElement/isVRString ()Z do
+.method_map jdcm/DicomElement/setValue ([B)V a
+.method_map jdcm/DicomElement/setValue ([D)V a
+.method_map jdcm/DicomElement/setValue (I)V a
+.method_map jdcm/DicomElement/inverseEndian ()[B for
+.method_map jdcm/DicomElement/getLength (Ljava/lang/String;)I a
+.method_map jdcm/DicomElement/setValue ([Ljava/lang/String;)V if
+.method_map jdcm/DicomElement/getATAsString (I)Ljava/lang/String; if
+.method_map jdcm/DicomElement/isItemDelimitation ()Z int
+.method_map jdcm/DicomElement/setValue (D)V a
+.method_map jdcm/DicomElement/getIsNull ()Z new
+.method_map jdcm/DicomElement/formatString (Ljava/lang/String;Ljava/lang/String;II)Ljava/lang/String; a
+.method_map jdcm/DicomElement/isVRByte ()Z try
+.method_map jdcm/DicomElement/setValue (Ljava/lang/String;)V if
+.class_map jdcm/ImplementationVersion d
+.field_map jdcm/ImplementationVersion/lengthPeer a
+.field_map jdcm/ImplementationVersion/uid if
+.field_map jdcm/ImplementationVersion/uidPeer do
+.field_map jdcm/ImplementationVersion/length for
+.method_map jdcm/ImplementationVersion/writeRQ (Ljdcm/WriteBuffer;)V a
+.method_map jdcm/ImplementationVersion/getLengthPeer ()I a
+.method_map jdcm/ImplementationVersion/getUIDPeer ()Ljava/lang/String; if
+.method_map jdcm/ImplementationVersion/readRPS (Ljdcm/ReadBuffer;)V a
+.method_map jdcm/ImplementationVersion/readRQ (Ljdcm/ReadBuffer;)V if
+.method_map jdcm/ImplementationVersion/getLength ()I do
+.method_map jdcm/ImplementationVersion/toString ()Ljava/lang/String; toString
+.method_map jdcm/ImplementationVersion/writeRPS (Ljdcm/WriteBuffer;)V if
+.class_map jdcm/VTransferSyntax e
+.field_map jdcm/VTransferSyntax/acceptedTransferSyntax a
+.field_map jdcm/VTransferSyntax/serialVersionUID if
+.method_map jdcm/VTransferSyntax/addTransferSyntax (Ljdcm/TransferSyntax;)I a
+.method_map jdcm/VTransferSyntax/readRQ (Ljdcm/ReadBuffer;I)V a
+.method_map jdcm/VTransferSyntax/writeRPS (Ljdcm/WriteBuffer;)V a
+.method_map jdcm/VTransferSyntax/getLength ()I a
+.method_map jdcm/VTransferSyntax/getAcceptedTransferSyntax ()Ljdcm/TransferSyntax; if
+.method_map jdcm/VTransferSyntax/toString ()Ljava/lang/String; toString
+.method_map jdcm/VTransferSyntax/prepareRPS ([Ljava/lang/String;)V a
+.method_map jdcm/VTransferSyntax/writeRQ (Ljdcm/WriteBuffer;)V if
+.method_map jdcm/VTransferSyntax/setAcceptedTransferSyntax (Ljdcm/TransferSyntax;)V if
+.method_map jdcm/VTransferSyntax/readRPS (Ljdcm/ReadBuffer;)V a
+.class_map jdcm/WriteMediaBigEndian f
+.field_map jdcm/WriteMediaBigEndian/output case
+.field_map jdcm/WriteMediaBigEndian/syntaxTransfer char
+.method_map jdcm/WriteMediaBigEndian/writeBytes ([BII)V a
+.method_map jdcm/WriteMediaBigEndian/write2Int (I)V a
+.method_map jdcm/WriteMediaBigEndian/write (I)V if
+.method_map jdcm/WriteMediaBigEndian/writeBytes ([B)V a
+.method_map jdcm/WriteMediaBigEndian/write8Int (J)V a
+.method_map jdcm/WriteMediaBigEndian/writeString (Ljava/lang/String;)V a
+.method_map jdcm/WriteMediaBigEndian/getSyntaxTransfer ()Ljava/lang/String; a
+.method_map jdcm/WriteMediaBigEndian/writeBytes (II)V a
+.method_map jdcm/WriteMediaBigEndian/setPresContextID (I)V do
+.method_map jdcm/WriteMediaBigEndian/setDicomSetLength (J)V if
+.method_map jdcm/WriteMediaBigEndian/write4Int (I)V for
+.method_map jdcm/WriteMediaBigEndian/setCommand (Z)V a
+.method_map jdcm/WriteMediaBigEndian/setLast (Z)V if
+.class_map jdcm/ReadPDataBigEndian g
+.field_map jdcm/ReadPDataBigEndian/b char
+.field_map jdcm/ReadPDataBigEndian/isEncapsulated else
+.field_map jdcm/ReadPDataBigEndian/input goto
+.field_map jdcm/ReadPDataBigEndian/syntaxTransfer long
+.field_map jdcm/ReadPDataBigEndian/off void
+.method_map jdcm/ReadPDataBigEndian/auxi (I)V for
+.method_map jdcm/ReadPDataBigEndian/readString (I)Ljava/lang/String; a
+.method_map jdcm/ReadPDataBigEndian/isEncapsulated ()Z b
+.method_map jdcm/ReadPDataBigEndian/readBytes (I)[B if
+.method_map jdcm/ReadPDataBigEndian/getSyntaxTransfer ()Ljava/lang/String; a
+.method_map jdcm/ReadPDataBigEndian/readPDVHead ()V c
+.method_map jdcm/ReadPDataBigEndian/read2Int ()I if
+.method_map jdcm/ReadPDataBigEndian/read ()I do
+.method_map jdcm/ReadPDataBigEndian/isCommand ()Z for
+.method_map jdcm/ReadPDataBigEndian/getPresContextID ()I int
+.method_map jdcm/ReadPDataBigEndian/read4Int ()I new
+.method_map jdcm/ReadPDataBigEndian/getLengtPDV ()I try
+.method_map jdcm/ReadPDataBigEndian/getRestePDV ()I byte
+.method_map jdcm/ReadPDataBigEndian/isLastPDV ()Z case
+.method_map jdcm/ReadPDataBigEndian/read8Int ()J char
+.method_map jdcm/ReadPDataBigEndian/available ()I else
+.method_map jdcm/ReadPDataBigEndian/readPDUHead ()V d
+.class_map jdcm/Dictionary h
+.field_map jdcm/Dictionary/count a
+.field_map jdcm/Dictionary/serialVersionUID if
+.method_map jdcm/Dictionary/getValue (II)Ljava/lang/String; a
+.method_map jdcm/Dictionary/split (Ljava/lang/String;Ljava/lang/String;)[Ljava/lang/String; a
+.method_map jdcm/Dictionary/setPrivateDictionary (Ljava/lang/String;)V a
+.method_map jdcm/Dictionary/getVR (II)Ljava/lang/String; if
+.method_map jdcm/Dictionary/UIDGenerator ()Ljava/lang/String; a
+.method_map jdcm/Dictionary/verifKey (Ljava/lang/String;)J if
+.method_map jdcm/Dictionary/getDescription (II)Ljava/lang/String; do
+.field_map jdcm/DicomFile/affectedSOPClassUID a
+.field_map jdcm/DicomFile/transferSyntaxUID if
+.field_map jdcm/DicomFile/fileName do
+.field_map jdcm/DicomFile/inputBuffer for
+.field_map jdcm/DicomFile/affectedSOPInstanceUID int
+.field_map jdcm/DicomFile/isMetaFile new
+.field_map jdcm/DicomFile/isRead try
+.field_map jdcm/DicomFile/input byte
+.field_map jdcm/DicomFile/isOffset case
+.method_map jdcm/DicomFile/readOffset ()Z a
+.method_map jdcm/DicomFile/createMetaFile ()V if
+.method_map jdcm/DicomFile/readMetaFile ()Z do
+.class_map jdcm/MaximunLength i
+.field_map jdcm/MaximunLength/maximunLengthPeer a
+.field_map jdcm/MaximunLength/maximunLength if
+.method_map jdcm/MaximunLength/writeRQ (Ljdcm/WriteBuffer;)V a
+.method_map jdcm/MaximunLength/readRPS (Ljdcm/ReadBuffer;)V a
+.method_map jdcm/MaximunLength/readRQ (Ljdcm/ReadBuffer;)V if
+.method_map jdcm/MaximunLength/getLength ()I a
+.method_map jdcm/MaximunLength/getMaximunLengthPeer ()I if
+.method_map jdcm/MaximunLength/toString ()Ljava/lang/String; toString
+.method_map jdcm/MaximunLength/writeRPS (Ljdcm/WriteBuffer;)V if
+.field_map jdcm/DicomSet/aList a
+.method_map jdcm/DicomSet/setLength (Ljava/lang/String;Z)V a
+.method_map jdcm/DicomSet/write (Ljdcm/WriteBuffer;)V a
+.method_map jdcm/DicomSet/removeGroup (I)V a
+.field_map jdcm/A_Associate/calledImplementationVersion a
+.field_map jdcm/A_Associate/messageID if
+.field_map jdcm/A_Associate/calledImplementationClassUID do
+.field_map jdcm/A_Associate/callingImplementationVersion for
+.field_map jdcm/A_Associate/RQ int
+.field_map jdcm/A_Associate/userInfo new
+.field_map jdcm/A_Associate/calledEntity try
+.field_map jdcm/A_Associate/isPreparedRPS byte
+.field_map jdcm/A_Associate/output case
+.field_map jdcm/A_Associate/input char
+.field_map jdcm/A_Associate/TYPE else
+.field_map jdcm/A_Associate/bridgeAssociate goto
+.field_map jdcm/A_Associate/calledMaximunLength long
+.field_map jdcm/A_Associate/callingImplementationClassUID void
+.field_map jdcm/A_Associate/vPresContext b
+.field_map jdcm/A_Associate/inputBuffer c
+.field_map jdcm/A_Associate/appContext d
+.field_map jdcm/A_Associate/callingMaximunLength e
+.field_map jdcm/A_Associate/RPS f
+.field_map jdcm/A_Associate/outputBuffer g
+.field_map jdcm/A_Associate/callingEntity h
+.method_map jdcm/A_Associate/setUserInfo (Ljdcm/UserInfo;)V a
+.method_map jdcm/A_Associate/getOutputStream ()Ljava/io/OutputStream; a
+.method_map jdcm/A_Associate/setAppContext (Ljdcm/AppContext;)V a
+.method_map jdcm/A_Associate/getFirstMOVEInformationModel ()Ljava/lang/String; if
+.method_map jdcm/A_Associate/getFirstFINDInformationModel ()Ljava/lang/String; do
+.method_map jdcm/A_Associate/getVPresContext ()Ljdcm/VPresContext; for
+.method_map jdcm/A_Associate/setVPresContext (Ljdcm/VPresContext;)V a
+.method_map jdcm/A_Associate/getLength ()I int
+.method_map jdcm/A_Associate/getInputBuffer ()Ljdcm/InputBuffer; new
+.method_map jdcm/A_Associate/getMessageID ()I try
+.method_map jdcm/A_Associate/setMessageID (I)V a
+.method_map jdcm/A_Associate/getInputStream ()Ljava/io/InputStream; byte
+.method_map jdcm/A_Associate/getUserInfo ()Ljdcm/UserInfo; case
+.method_map jdcm/A_Associate/getOutputBuffer ()Ljdcm/OutputBuffer; char
+.method_map jdcm/A_Associate/getFirstGETInformationModel ()Ljava/lang/String; else
+.method_map jdcm/A_Associate/getAppContext ()Ljdcm/AppContext; goto
+.field_map jdcm/N_Get/affectedSOPInstanceUID z
+.field_map jdcm/N_Get/requestedSOPClassUID A
+.field_map jdcm/N_Get/requestedSOPInstanceUID B
+.field_map jdcm/N_Get/attributeList C
+.field_map jdcm/C_Get/subOpWarnings D
+.field_map jdcm/C_Get/subOpFailed E
+.field_map jdcm/C_Get/subOpCompletedSuccessfully F
+.field_map jdcm/C_Get/subOpRemaining G
+.class_map jdcm/AbstractSyntax j
+.field_map jdcm/AbstractSyntax/uid a
+.field_map jdcm/AbstractSyntax/length if
+.method_map jdcm/AbstractSyntax/writeRQ (Ljdcm/WriteBuffer;)V a
+.method_map jdcm/AbstractSyntax/readRQ (Ljdcm/ReadBuffer;)V a
+.method_map jdcm/AbstractSyntax/getUID ()Ljava/lang/String; a
+.method_map jdcm/AbstractSyntax/getLength ()I if
+.method_map jdcm/AbstractSyntax/toString ()Ljava/lang/String; toString
+.field_map jdcm/DicomGroup/aList a
+.field_map jdcm/DicomGroup/group if
+.method_map jdcm/DicomGroup/getListGroups ()Ljava/util/ArrayList; a
+.method_map jdcm/DicomGroup/removeElement (I)Ljdcm/DicomElement; a
+.method_map jdcm/DicomGroup/write (Ljdcm/WriteBuffer;)V a
+.method_map jdcm/DicomGroup/setLength (Ljava/lang/String;Z)I a
+.class_map jdcm/DicomItem k
+.field_map jdcm/DicomItem/dicomSet a
+.field_map jdcm/DicomItem/encapsulated if
+.field_map jdcm/DicomItem/sequenceDelimitation do
+.field_map jdcm/DicomItem/element for
+.field_map jdcm/DicomItem/length int
+.field_map jdcm/DicomItem/value new
+.field_map jdcm/DicomItem/group try
+.field_map jdcm/DicomItem/undefined byte
+.method_map jdcm/DicomItem/getDicomSet ()Ljdcm/DicomSet; a
+.method_map jdcm/DicomItem/isEncapsulated ()Z if
+.method_map jdcm/DicomItem/getLength (Ljava/lang/String;)J a
+.method_map jdcm/DicomItem/write (Ljdcm/WriteBuffer;)V a
+.method_map jdcm/DicomItem/setLength (Ljava/lang/String;Z)V a
+.method_map jdcm/DicomItem/isSequenceDelimitation ()Z do
+.method_map jdcm/DicomItem/toString ()Ljava/lang/String; toString
+.method_map jdcm/DicomItem/getFragment ()[B for
+.field_map jdcm/DicomSequence/undefLength a
+.field_map jdcm/DicomSequence/length if
+.field_map jdcm/DicomSequence/ds do
+.method_map jdcm/DicomSequence/setLength (Ljava/lang/String;Z)V a
+.method_map jdcm/DicomSequence/addSeqDelimitation ()V a
+.method_map jdcm/DicomSequence/write (Ljdcm/WriteBuffer;)V a
+.method_map jdcm/DicomSequence/isUndefLength ()Z if
+.method_map jdcm/DicomSequence/getLength (Ljava/lang/String;)I a
+.class_map jdcm/AssociateConf l
+.field_map jdcm/AssociateConf/presContext a
+.field_map jdcm/AssociateConf/roleSelection if
+.field_map jdcm/AssociateConf/defSynTrans do
+.field_map jdcm/AssociateConf/dictionary for
+.field_map jdcm/AssociateConf/serialVersionUID int
+.method_map jdcm/AssociateConf/getSynTransfert (Ljava/lang/String;)V a
+.method_map jdcm/AssociateConf/setAssociateConf (Ljava/io/InputStream;)V a
+.field_map jdcm/A_Abort/output a
+.field_map jdcm/A_Abort/input if
+.field_map jdcm/A_Abort/source do
+.field_map jdcm/A_Abort/reason for
+.class_map jdcm/ExtendedNegotiation m
+.field_map jdcm/ExtendedNegotiation/lengthPeer a
+.field_map jdcm/ExtendedNegotiation/SOPClassUID if
+.method_map jdcm/ExtendedNegotiation/getSOPClassUID ()Ljava/lang/String; a
+.method_map jdcm/ExtendedNegotiation/getLengthPeer ()I if
+.method_map jdcm/ExtendedNegotiation/readRQ (Ljdcm/ReadBuffer;)V a
+.method_map jdcm/ExtendedNegotiation/toString ()Ljava/lang/String; toString
+.class_map jdcm/WritePDataBigEndian n
+.field_map jdcm/WritePDataBigEndian/isEncapsulated a
+.field_map jdcm/WritePDataBigEndian/output if
+.field_map jdcm/WritePDataBigEndian/syntaxTransfer do
+.method_map jdcm/WritePDataBigEndian/writeBytes ([BII)V a
+.method_map jdcm/WritePDataBigEndian/write2Int (I)V a
+.method_map jdcm/WritePDataBigEndian/write (I)V if
+.method_map jdcm/WritePDataBigEndian/isEncapsulated ()Z if
+.method_map jdcm/WritePDataBigEndian/writeBytes ([B)V a
+.method_map jdcm/WritePDataBigEndian/write8Int (J)V a
+.method_map jdcm/WritePDataBigEndian/writeString (Ljava/lang/String;)V a
+.method_map jdcm/WritePDataBigEndian/getSyntaxTransfer ()Ljava/lang/String; a
+.method_map jdcm/WritePDataBigEndian/writeBytes (II)V a
+.method_map jdcm/WritePDataBigEndian/writePDVHead ()V do
+.method_map jdcm/WritePDataBigEndian/setPresContextID (I)V do
+.method_map jdcm/WritePDataBigEndian/setDicomSetLength (J)V if
+.method_map jdcm/WritePDataBigEndian/writePDUHead ()V for
+.method_map jdcm/WritePDataBigEndian/write4Int (I)V for
+.method_map jdcm/WritePDataBigEndian/setCommand (Z)V a
+.method_map jdcm/WritePDataBigEndian/setLast (Z)V if
+.field_map jdcm/N_Delete/affectedSOPInstanceUID H
+.field_map jdcm/N_Delete/requestedSOPClassUID I
+.field_map jdcm/N_Delete/requestedSOPInstanceUID J
+.class_map jdcm/TransferSyntax o
+.field_map jdcm/TransferSyntax/uid a
+.field_map jdcm/TransferSyntax/length if
+.method_map jdcm/TransferSyntax/writeRQ (Ljdcm/WriteBuffer;)V a
+.method_map jdcm/TransferSyntax/readRPS (Ljdcm/ReadBuffer;)V a
+.method_map jdcm/TransferSyntax/readRQ (Ljdcm/ReadBuffer;)V if
+.method_map jdcm/TransferSyntax/getUID ()Ljava/lang/String; a
+.method_map jdcm/TransferSyntax/getLength ()I if
+.method_map jdcm/TransferSyntax/toString ()Ljava/lang/String; toString
+.method_map jdcm/TransferSyntax/equals (Ljava/lang/String;)Z a
+.method_map jdcm/TransferSyntax/writeRPS (Ljdcm/WriteBuffer;)V if
+.field_map jdcm/A_Release/output a
+.field_map jdcm/A_Release/input if
+.class_map jdcm/PresContext p
+.field_map jdcm/PresContext/status a
+.field_map jdcm/PresContext/vTransferSyntax if
+.field_map jdcm/PresContext/presContextID do
+.field_map jdcm/PresContext/abstractSyntax for
+.method_map jdcm/PresContext/setStatus (I)V a
+.method_map jdcm/PresContext/readRQ (Ljdcm/ReadBuffer;)V a
+.method_map jdcm/PresContext/writeRPS (Ljdcm/WriteBuffer;)V a
+.method_map jdcm/PresContext/getTransferSyntax ()Ljdcm/VTransferSyntax; a
+.method_map jdcm/PresContext/getLength ()I if
+.method_map jdcm/PresContext/prepareRPS ()V do
+.method_map jdcm/PresContext/getPresContextID ()I for
+.method_map jdcm/PresContext/getAcceptedTransferSyntax ()Ljdcm/TransferSyntax; int
+.method_map jdcm/PresContext/toString ()Ljava/lang/String; toString
+.method_map jdcm/PresContext/getSOPClassUID ()Ljava/lang/String; new
+.method_map jdcm/PresContext/getStatus ()I try
+.method_map jdcm/PresContext/writeRQ (Ljdcm/WriteBuffer;)V if
+.method_map jdcm/PresContext/setAcceptedTransferSyntax (Ljdcm/TransferSyntax;)V a
+.method_map jdcm/PresContext/readRPS (Ljdcm/ReadBuffer;)V if
+.field_map jdcm/DCMServer/release a
+.field_map jdcm/DCMServer/socket if
+.field_map jdcm/DCMServer/input do
+.field_map jdcm/DCMServer/associate for
+.field_map jdcm/DCMServer/abort int
+.method_map jdcm/DCMServer/dimseService (Ljdcm/A_Associate;Ljdcm/DicomGroup;I)V a
+.method_map jdcm/DCMServer/auxDimseService ()V a
+.class_map jdcm/ReadPDataLittleEndian q
+.field_map jdcm/ReadPDataLittleEndian/b a
+.field_map jdcm/ReadPDataLittleEndian/isEncapsulated if
+.field_map jdcm/ReadPDataLittleEndian/input do
+.field_map jdcm/ReadPDataLittleEndian/syntaxTransfer for
+.field_map jdcm/ReadPDataLittleEndian/off int
+.method_map jdcm/ReadPDataLittleEndian/getLengtPDV ()I try
+.method_map jdcm/ReadPDataLittleEndian/isCommand ()Z for
+.method_map jdcm/ReadPDataLittleEndian/getPresContextID ()I int
+.method_map jdcm/ReadPDataLittleEndian/isEncapsulated ()Z goto
+.method_map jdcm/ReadPDataLittleEndian/read8Int ()J char
+.method_map jdcm/ReadPDataLittleEndian/toString ()Ljava/lang/String; toString
+.method_map jdcm/ReadPDataLittleEndian/read4Int ()I new
+.method_map jdcm/ReadPDataLittleEndian/isLastPDV ()Z case
+.method_map jdcm/ReadPDataLittleEndian/readString (I)Ljava/lang/String; a
+.method_map jdcm/ReadPDataLittleEndian/getRestePDV ()I byte
+.method_map jdcm/ReadPDataLittleEndian/getSyntaxTransfer ()Ljava/lang/String; a
+.method_map jdcm/ReadPDataLittleEndian/readBytes (I)[B if
+.method_map jdcm/ReadPDataLittleEndian/readPDUHead ()V long
+.method_map jdcm/ReadPDataLittleEndian/readPDVHead ()V void
+.method_map jdcm/ReadPDataLittleEndian/read ()I do
+.method_map jdcm/ReadPDataLittleEndian/available ()I else
+.method_map jdcm/ReadPDataLittleEndian/auxi (I)V do
+.method_map jdcm/ReadPDataLittleEndian/read2Int ()I if
+.class_map jdcm/UserInfo r
+.field_map jdcm/UserInfo/vAcceptedRoleSelection a
+.field_map jdcm/UserInfo/operationWindows if
+.field_map jdcm/UserInfo/implementationClass do
+.field_map jdcm/UserInfo/userIdentityNegotiation for
+.field_map jdcm/UserInfo/implementationVersion int
+.field_map jdcm/UserInfo/vExtendedNegotiation new
+.field_map jdcm/UserInfo/vCommonExtendedNegotiation try
+.field_map jdcm/UserInfo/vRoleSelection byte
+.field_map jdcm/UserInfo/maximunLength case
+.method_map jdcm/UserInfo/getVRoleSelection ()Ljava/util/HashMap; a
+.method_map jdcm/UserInfo/readRQ (Ljdcm/ReadBuffer;)V a
+.method_map jdcm/UserInfo/getImplementationVersionPeer ()Ljava/lang/String; if
+.method_map jdcm/UserInfo/getImplementationClassPeer ()Ljava/lang/String; do
+.method_map jdcm/UserInfo/writeRPS (Ljdcm/WriteBuffer;)V a
+.method_map jdcm/UserInfo/getLength ()I for
+.method_map jdcm/UserInfo/getMaximunLengthPeer ()I int
+.method_map jdcm/UserInfo/toString ()Ljava/lang/String; toString
+.method_map jdcm/UserInfo/writeRQ (Ljdcm/WriteBuffer;)V if
+.method_map jdcm/UserInfo/getLengthPeer ()I new
+.method_map jdcm/UserInfo/readRPS (Ljdcm/ReadBuffer;)V if
+.method_map jdcm/UserInfo/getAcceptedRoleSelection ()Ljava/util/HashMap; try
+.class_map jdcm/WriteBuffer s
+.method_map jdcm/WriteBuffer/writeBytes ([BII)V a
+.method_map jdcm/WriteBuffer/write2Int (I)V a
+.method_map jdcm/WriteBuffer/write (I)V if
+.method_map jdcm/WriteBuffer/writeBytes ([B)V a
+.method_map jdcm/WriteBuffer/write8Int (J)V a
+.method_map jdcm/WriteBuffer/writeString (Ljava/lang/String;)V a
+.method_map jdcm/WriteBuffer/getSyntaxTransfer ()Ljava/lang/String; a
+.method_map jdcm/WriteBuffer/writeBytes (II)V a
+.method_map jdcm/WriteBuffer/setPresContextID (I)V do
+.method_map jdcm/WriteBuffer/setDicomSetLength (J)V if
+.method_map jdcm/WriteBuffer/write4Int (I)V for
+.method_map jdcm/WriteBuffer/setCommand (Z)V a
+.method_map jdcm/WriteBuffer/setLast (Z)V if
+.class_map jdcm/CommonExtendedNegotiation t
+.field_map jdcm/CommonExtendedNegotiation/lengthPeer a
+.field_map jdcm/CommonExtendedNegotiation/SOPClassUID if
+.method_map jdcm/CommonExtendedNegotiation/getSOPClassUID ()Ljava/lang/String; a
+.method_map jdcm/CommonExtendedNegotiation/getLengthPeer ()I if
+.method_map jdcm/CommonExtendedNegotiation/readRQ (Ljdcm/ReadBuffer;)V a
+.method_map jdcm/CommonExtendedNegotiation/toString ()Ljava/lang/String; toString
+.field_map jdcm/N_Event_Report/affectedSOPInstanceUID K
+.field_map jdcm/N_Event_Report/eventTypeID L
+.field_map jdcm/C_Move/subOpWarnings M
+.field_map jdcm/C_Move/subOpFailed N
+.field_map jdcm/C_Move/cstoreSubOp O
+.field_map jdcm/C_Move/subOpCompletedSuccessfully P
+.field_map jdcm/C_Move/subOpRemaining Q
+.class_map jdcm/ReadMediaLittleEndian u
+.field_map jdcm/ReadMediaLittleEndian/input new
+.field_map jdcm/ReadMediaLittleEndian/syntaxTransfer try
+.method_map jdcm/ReadMediaLittleEndian/readString (I)Ljava/lang/String; a
+.method_map jdcm/ReadMediaLittleEndian/readBytes (I)[B if
+.method_map jdcm/ReadMediaLittleEndian/getSyntaxTransfer ()Ljava/lang/String; a
+.method_map jdcm/ReadMediaLittleEndian/read2Int ()I if
+.method_map jdcm/ReadMediaLittleEndian/read ()I do
+.method_map jdcm/ReadMediaLittleEndian/isCommand ()Z for
+.method_map jdcm/ReadMediaLittleEndian/getPresContextID ()I int
+.method_map jdcm/ReadMediaLittleEndian/read4Int ()I new
+.method_map jdcm/ReadMediaLittleEndian/getLengtPDV ()I try
+.method_map jdcm/ReadMediaLittleEndian/getRestePDV ()I byte
+.method_map jdcm/ReadMediaLittleEndian/read8Int ()J char
+.method_map jdcm/ReadMediaLittleEndian/isLastPDV ()Z case
+.method_map jdcm/ReadMediaLittleEndian/available ()I else
+.class_map jdcm/ImplementationClass v
+.field_map jdcm/ImplementationClass/lengthPeer a
+.field_map jdcm/ImplementationClass/uid if
+.field_map jdcm/ImplementationClass/length do
+.field_map jdcm/ImplementationClass/uidPeer for
+.method_map jdcm/ImplementationClass/writeRQ (Ljdcm/WriteBuffer;)V a
+.method_map jdcm/ImplementationClass/getLengthPeer ()I a
+.method_map jdcm/ImplementationClass/getUIDPeer ()Ljava/lang/String; if
+.method_map jdcm/ImplementationClass/readRPS (Ljdcm/ReadBuffer;)V a
+.method_map jdcm/ImplementationClass/readRQ (Ljdcm/ReadBuffer;)V if
+.method_map jdcm/ImplementationClass/getLength ()I do
+.method_map jdcm/ImplementationClass/toString ()Ljava/lang/String; toString
+.method_map jdcm/ImplementationClass/writeRPS (Ljdcm/WriteBuffer;)V if
+.class_map jdcm/WritePDataLittleEndian w
+.field_map jdcm/WritePDataLittleEndian/isEncapsulated for
+.field_map jdcm/WritePDataLittleEndian/output int
+.field_map jdcm/WritePDataLittleEndian/syntaxTransfer new
+.method_map jdcm/WritePDataLittleEndian/writeBytes ([BII)V a
+.method_map jdcm/WritePDataLittleEndian/write2Int (I)V a
+.method_map jdcm/WritePDataLittleEndian/write (I)V if
+.method_map jdcm/WritePDataLittleEndian/isEncapsulated ()Z int
+.method_map jdcm/WritePDataLittleEndian/writeBytes ([B)V a
+.method_map jdcm/WritePDataLittleEndian/write8Int (J)V a
+.method_map jdcm/WritePDataLittleEndian/writeString (Ljava/lang/String;)V a
+.method_map jdcm/WritePDataLittleEndian/getSyntaxTransfer ()Ljava/lang/String; a
+.method_map jdcm/WritePDataLittleEndian/writeBytes (II)V a
+.method_map jdcm/WritePDataLittleEndian/writePDVHead ()V new
+.method_map jdcm/WritePDataLittleEndian/setPresContextID (I)V do
+.method_map jdcm/WritePDataLittleEndian/setDicomSetLength (J)V if
+.method_map jdcm/WritePDataLittleEndian/writePDUHead ()V try
+.method_map jdcm/WritePDataLittleEndian/write4Int (I)V for
+.method_map jdcm/WritePDataLittleEndian/setCommand (Z)V a
+.method_map jdcm/WritePDataLittleEndian/setLast (Z)V if
+.class_map jdcm/InputBuffer x
+.field_map jdcm/InputBuffer/lengthPDV a
+.field_map jdcm/InputBuffer/lengthPDU if
+.field_map jdcm/InputBuffer/input do
+.field_map jdcm/InputBuffer/syntaxTransfer for
+.field_map jdcm/InputBuffer/presContextID int
+.field_map jdcm/InputBuffer/controlHeader new
+.field_map jdcm/InputBuffer/inPDV try
+.field_map jdcm/InputBuffer/inPDU byte
+.method_map jdcm/InputBuffer/getSyntaxTransfer ()I a
+.method_map jdcm/InputBuffer/read ()I if
+.method_map jdcm/InputBuffer/readString (I)Ljava/lang/String; a
+.method_map jdcm/InputBuffer/read ([B)I a
+.method_map jdcm/InputBuffer/close ()V do
+.method_map jdcm/InputBuffer/available ()I for
+.method_map jdcm/InputBuffer/read ([BII)I a
+.class_map jdcm/ReadBuffer y
+.method_map jdcm/ReadBuffer/readString (I)Ljava/lang/String; a
+.method_map jdcm/ReadBuffer/readBytes (I)[B if
+.method_map jdcm/ReadBuffer/getSyntaxTransfer ()Ljava/lang/String; a
+.method_map jdcm/ReadBuffer/read2Int ()I if
+.method_map jdcm/ReadBuffer/read ()I do
+.method_map jdcm/ReadBuffer/isCommand ()Z for
+.method_map jdcm/ReadBuffer/getPresContextID ()I int
+.method_map jdcm/ReadBuffer/read4Int ()I new
+.method_map jdcm/ReadBuffer/getLengtPDV ()I try
+.method_map jdcm/ReadBuffer/getRestePDV ()I byte
+.method_map jdcm/ReadBuffer/isLastPDV ()Z case
+.method_map jdcm/ReadBuffer/read8Int ()J char
+.method_map jdcm/ReadBuffer/available ()I else
+.class_map jdcm/OutputBuffer z
+.field_map jdcm/OutputBuffer/PDULength a
+.field_map jdcm/OutputBuffer/PDVLength if
+.field_map jdcm/OutputBuffer/output do
+.field_map jdcm/OutputBuffer/dicomSetLength for
+.field_map jdcm/OutputBuffer/presContextID int
+.field_map jdcm/OutputBuffer/controlHeader new
+.field_map jdcm/OutputBuffer/inPDV try
+.field_map jdcm/OutputBuffer/inPDU byte
+.method_map jdcm/OutputBuffer/writeBytes (Ljava/lang/String;)V a
+.method_map jdcm/OutputBuffer/write ([BII)V a
+.method_map jdcm/OutputBuffer/write ([B)V a
+.method_map jdcm/OutputBuffer/write (I)V a
+.method_map jdcm/OutputBuffer/close ()V a
+.class_map jdcm/AppContext aa
+.field_map jdcm/AppContext/uid a
+.field_map jdcm/AppContext/length if
+.method_map jdcm/AppContext/getAppContext ()Ljava/lang/String; a
+.method_map jdcm/AppContext/writeRQ (Ljdcm/WriteBuffer;)V a
+.method_map jdcm/AppContext/readRQ (Ljdcm/ReadBuffer;)V a
+.method_map jdcm/AppContext/readRPS (Ljdcm/ReadBuffer;)V if
+.method_map jdcm/AppContext/getLength ()I if
+.method_map jdcm/AppContext/toString ()Ljava/lang/String; toString
+.method_map jdcm/AppContext/writeRPS (Ljdcm/WriteBuffer;)V if
+.field_map jdcm/N_Set/affectedSOPInstanceUID R
+.field_map jdcm/N_Set/requestedSOPClassUID S
+.field_map jdcm/N_Set/requestedSOPInstanceUID T
+.class_map jdcm/VPresContext ab
+.field_map jdcm/VPresContext/vAcceptedPresContex a
+.field_map jdcm/VPresContext/length if
+.field_map jdcm/VPresContext/serialVersionUID do
+.method_map jdcm/VPresContext/writeRPS (Ljdcm/WriteBuffer;)V a
+.method_map jdcm/VPresContext/getLength ()I a
+.method_map jdcm/VPresContext/getAcceptedPresContex ()Ljava/util/HashMap; if
+.method_map jdcm/VPresContext/prepareRPS ()V do
+.method_map jdcm/VPresContext/getPresContext (I)Ljdcm/PresContext; a
+.method_map jdcm/VPresContext/addPresContext (Ljdcm/PresContext;)I a
+.method_map jdcm/VPresContext/toString ()Ljava/lang/String; toString
+.method_map jdcm/VPresContext/getPresContext (Ljava/lang/String;)Ljava/util/ArrayList; a
+.method_map jdcm/VPresContext/writeRQ (Ljdcm/WriteBuffer;)V if
+.method_map jdcm/VPresContext/readRPS (Ljdcm/ReadBuffer;)V a
+.field_map jdcm/N_Action/actionTypeID U
+.field_map jdcm/N_Action/affectedSOPInstanceUID V
+.field_map jdcm/N_Action/requestedSOPClassUID W
+.field_map jdcm/N_Action/requestedSOPInstanceUID X
+.class_map jdcm/Macro ac
+.field_map jdcm/Macro/expiredMessage2 a
+.field_map jdcm/Macro/headerFile if
+.field_map jdcm/Macro/messages do
+.field_map jdcm/Macro/evaluationOnly for
+.field_map jdcm/Macro/expiredMessage int
+.method_map jdcm/Macro/action3 (Ljdcm/DicomSet;)V a
+.method_map jdcm/Macro/action2 (Ljdcm/WriteBuffer;)V a
+.method_map jdcm/Macro/action1 ()V a
+.field_map jdcm/StaticProperties/MAYOR_VERSION a
+.field_map jdcm/StaticProperties/PATCHES if
+.field_map jdcm/StaticProperties/MINOR_VERSION do
+.field_map jdcm/StaticProperties/MAXIMUN_LENGTH_PEER for
+.field_map jdcm/StaticProperties/dictionary int
+.field_map jdcm/StaticProperties/ln new
+.field_map jdcm/StaticProperties/associateConf try
+.method_map jdcm/StaticProperties/isEncapsulated (Ljava/lang/String;)Z a
+.method_map jdcm/StaticProperties/isLittleEndian (Ljava/lang/String;)Z if
+.method_map jdcm/StaticProperties/getProperty (Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String; a
+.method_map jdcm/StaticProperties/isExplicit (Ljava/lang/String;)Z do
+.method_map jdcm/StaticProperties/isBigEndian (Ljava/lang/String;)Z for
+.method_map jdcm/StaticProperties/isImplicit (Ljava/lang/String;)Z int
+.class_map jdcm/ReadMediaBigEndian ad
+.field_map jdcm/ReadMediaBigEndian/input byte
+.field_map jdcm/ReadMediaBigEndian/syntaxTransfer case
+.method_map jdcm/ReadMediaBigEndian/readString (I)Ljava/lang/String; a
+.method_map jdcm/ReadMediaBigEndian/readBytes (I)[B if
+.method_map jdcm/ReadMediaBigEndian/getSyntaxTransfer ()Ljava/lang/String; a
+.method_map jdcm/ReadMediaBigEndian/read2Int ()I if
+.method_map jdcm/ReadMediaBigEndian/read ()I do
+.method_map jdcm/ReadMediaBigEndian/isCommand ()Z for
+.method_map jdcm/ReadMediaBigEndian/getPresContextID ()I int
+.method_map jdcm/ReadMediaBigEndian/read4Int ()I new
+.method_map jdcm/ReadMediaBigEndian/getLengtPDV ()I try
+.method_map jdcm/ReadMediaBigEndian/getRestePDV ()I byte
+.method_map jdcm/ReadMediaBigEndian/read8Int ()J char
+.method_map jdcm/ReadMediaBigEndian/isLastPDV ()Z case
+.method_map jdcm/ReadMediaBigEndian/available ()I else
+.class_map jdcm/UserIdentityNegotiation ae
+.field_map jdcm/UserIdentityNegotiation/lengthPeer a
+.field_map jdcm/UserIdentityNegotiation/userIndetityType if
+.method_map jdcm/UserIdentityNegotiation/getLengthPeer ()I a
+.method_map jdcm/UserIdentityNegotiation/readRQ (Ljdcm/ReadBuffer;)V a
+.method_map jdcm/UserIdentityNegotiation/toString ()Ljava/lang/String; toString
+.class_map jdcm/WriteMediaLittleEndian af
+.field_map jdcm/WriteMediaLittleEndian/output try
+.field_map jdcm/WriteMediaLittleEndian/syntaxTransfer byte
+.method_map jdcm/WriteMediaLittleEndian/writeBytes ([BII)V a
+.method_map jdcm/WriteMediaLittleEndian/write2Int (I)V a
+.method_map jdcm/WriteMediaLittleEndian/write (I)V if
+.method_map jdcm/WriteMediaLittleEndian/writeBytes ([B)V a
+.method_map jdcm/WriteMediaLittleEndian/write8Int (J)V a
+.method_map jdcm/WriteMediaLittleEndian/writeString (Ljava/lang/String;)V a
+.method_map jdcm/WriteMediaLittleEndian/getSyntaxTransfer ()Ljava/lang/String; a
+.method_map jdcm/WriteMediaLittleEndian/writeBytes (II)V a
+.method_map jdcm/WriteMediaLittleEndian/setPresContextID (I)V do
+.method_map jdcm/WriteMediaLittleEndian/setDicomSetLength (J)V if
+.method_map jdcm/WriteMediaLittleEndian/write4Int (I)V for
+.method_map jdcm/WriteMediaLittleEndian/setCommand (Z)V a
+.method_map jdcm/WriteMediaLittleEndian/setLast (Z)V if
+.class_map jdcm/A_AssociateRJ ag
+.field_map jdcm/A_AssociateRJ/result a
+.field_map jdcm/A_AssociateRJ/output if
+.field_map jdcm/A_AssociateRJ/input do
+.field_map jdcm/A_AssociateRJ/source for
+.field_map jdcm/A_AssociateRJ/reason int
+.method_map jdcm/A_AssociateRJ/setReason (I)V a
+.method_map jdcm/A_AssociateRJ/getSource ()I a
+.method_map jdcm/A_AssociateRJ/setResult (I)V if
+.method_map jdcm/A_AssociateRJ/getReason ()I if
+.method_map jdcm/A_AssociateRJ/writeRQ ()V do
+.method_map jdcm/A_AssociateRJ/getResult ()I for
+.method_map jdcm/A_AssociateRJ/toString ()Ljava/lang/String; toString
+.method_map jdcm/A_AssociateRJ/setSource (I)V do
+.method_map jdcm/A_AssociateRJ/readRQ ()V int
+.field_map jdcm/C_Store/affectedSOPInstanceUID Y
+.field_map jdcm/C_Store/moveOriginatorAETitle Z
+.field_map jdcm/C_Store/moveOriginatorMessageID aa

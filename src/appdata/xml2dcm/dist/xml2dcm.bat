@@ -1,0 +1,1 @@
+java -cp xml2dcm.jar;../../jdcm.jar Xml2dcm  %1 %2 %3 %4 %5 %6 %7

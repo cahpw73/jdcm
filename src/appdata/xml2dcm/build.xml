@@ -1,0 +1,18 @@
+<project name="xml2dcm" default="dist" basedir=".">
+
+<!-- init -->
+<target name="init" >
+	<mkdir dir="dist"/>
+	<mkdir dir="build"/>
+</target>
+
+<!-- compil -->
+<target name="compil" depends="init">	
+	<javac srcdir="src" destdir="build" classpath="../../../jdcm.jar" includeantruntime="false"/>
+</target>
+
+<!-- Dist -->
+<target name="dist" depends="compil">
+	<jar jarfile="dist/xml2dcm.jar" basedir="build"/>
+</target>
+</project>
